@@ -547,3 +547,8 @@
   @media (max-width: 560px) { .to-top { right: 14px; bottom: 14px; width: 40px; height: 40px; } }
   .socials .so { display: inline-flex; align-items: center; gap: .7rem; }
   .so-ic { width: 26px; height: 26px; flex: none; border-radius: 6px; }
+
+/* "New in vX" line on open-source cards */
+.oss-new { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: .9rem; line-height: 1.5; }
+.oss-new b { color: var(--accent); }
+.oss-new code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; padding: 1px 5px; border-radius: 5px; white-space: nowrap; background: color-mix(in srgb, var(--accent) 12%, transparent); }
