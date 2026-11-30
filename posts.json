@@ -28,5 +28,15 @@
     "image": "assets/posts/2026-11-26-npm-packages.jpg",
     "alt": "Card listing three open-source npm packages — rn-privacy-manifest-check, eas-config-check and use-timezone-overlap — with their install commands",
     "instagram": "https://www.instagram.com/p/DgMPxjoOyA3/"
+  },
+  {
+    "id": "2026-11-30-rn-firebase-notifications-kit",
+    "date": "2026-11-30",
+    "type": "Open source",
+    "title": "New on npm: rn-firebase-notifications-kit",
+    "text": "Firebase push notifications for React Native in two calls: foreground, background and killed state, Android channels, permissions on both platforms and tap-to-navigate. Plus a doctor command that checks your native setup without building anything. Free and MIT licensed.",
+    "image": "assets/posts/2026-11-30-rn-firebase-notifications-kit.jpg",
+    "alt": "Post card: Push notifications in React Native, in 2 calls. Foreground, background, killed, tap-to-navigate. rn-firebase-notifications-kit, new on npm.",
+    "instagram": "https://www.instagram.com/p/DgWhHcjGaqq/"
   }
 ]
