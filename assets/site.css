@@ -553,7 +553,13 @@
 .oss-new b { color: var(--accent); }
 .oss-new code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; padding: 1px 5px; border-radius: 5px; white-space: nowrap; background: color-mix(in srgb, var(--accent) 12%, transparent); }
 
-/* Live npm download count on each open-source card (filled by assets/oss.js). */
-.oss-dl { margin-left: auto; display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #17BE00, #0FA000); border-radius: 999px; padding: .22rem .65rem; white-space: nowrap; }
-.oss-dl::before { content: ""; width: .7rem; height: .7rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* Live npm download count on each open-source card (filled by assets/oss.js) — same look as lightcode.in. */
+.oss-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .35rem; }
+.oss-title h4 { margin: 0; }
+.oss-dl { margin-left: auto; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem .3rem .3rem; border-radius: 11px; color: #fff; white-space: nowrap;
+  background: linear-gradient(120deg, #17BE00 0%, #2F6BFF 100%); box-shadow: 0 12px 26px -16px #17BE00; }
 .oss-dl[hidden] { display: none; }
+.oss-dl-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; background: rgba(255,255,255,.2); }
+.oss-dl-text { display: flex; flex-direction: column; line-height: 1.15; }
+.oss-dl-num { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.oss-dl-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.8); }

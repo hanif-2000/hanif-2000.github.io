@@ -31,7 +31,9 @@
     badges.forEach(function (b) {
       var s = by[b.getAttribute('data-npm')];
       if (!s || !s.total) return;
-      b.textContent = fmt(s.total) + ' downloads';
+      b.innerHTML = '<span class="oss-dl-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>' +
+        '<span class="oss-dl-text"><span class="oss-dl-num">' + fmt(s.total) + '</span><span class="oss-dl-label">downloads</span></span>';
+      b.setAttribute('aria-label', fmt(s.total) + ' npm downloads');
       if (s.week && s.week < s.total) b.title = '+' + fmt(s.week) + ' in the last 7 days';
       b.hidden = false;
     });
