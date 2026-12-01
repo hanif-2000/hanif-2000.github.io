@@ -552,3 +552,8 @@
 .oss-new { margin: 10px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: .9rem; line-height: 1.5; }
 .oss-new b { color: var(--accent); }
 .oss-new code { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85em; padding: 1px 5px; border-radius: 5px; white-space: nowrap; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* Live npm download count on each open-source card (filled by assets/oss.js). */
+.oss-dl { margin-left: auto; display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, #17BE00, #0FA000); border-radius: 999px; padding: .22rem .65rem; white-space: nowrap; }
+.oss-dl::before { content: ""; width: .7rem; height: .7rem; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3'/%3E%3C/svg%3E") center / contain no-repeat; }
+.oss-dl[hidden] { display: none; }
