@@ -38,5 +38,15 @@
     "image": "assets/posts/2026-11-30-rn-firebase-notifications-kit.jpg",
     "alt": "Post card: Push notifications in React Native, in 2 calls. Foreground, background, killed, tap-to-navigate. rn-firebase-notifications-kit, new on npm.",
     "instagram": "https://www.instagram.com/p/DgWhHcjGaqq/"
+  },
+  {
+    "id": "2026-12-02-rn-firebase-notifications-kit-v04",
+    "date": "2026-12-02",
+    "type": "Open source",
+    "title": "rn-firebase-notifications-kit is now a React hook",
+    "text": "Version 0.4 adds usePushNotifications(): one hook in your App component for foreground, background, killed state and tap-to-navigate, set up once and cleaned up on unmount. Also new: logout(), topics kept across launches, StrictMode-safe listeners, no repeated permission prompts on Android 13+, and iOS tokens without auto-registration. 1,414 downloads in its first 4 days.",
+    "image": "assets/posts/2026-12-02-rn-firebase-notifications-kit-v04.jpg",
+    "alt": "Post card: Firebase push notifications, now a React hook. Update v0.4, free, MIT. 1,414 downloads in 4 days, 561 in a single day, 0 dependencies.",
+    "instagram": "https://www.instagram.com/p/Dgc-nKdIwBZ/"
   }
 ]
