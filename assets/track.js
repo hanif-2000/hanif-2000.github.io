@@ -1,6 +1,7 @@
 /* Cookie-free visit counter for hanif-2000.github.io, reported to the LightCode analytics
-   dashboard. Sends the page path, referring site and utm tags; no cookies, no storage of IPs,
-   and nothing at all when Do Not Track / Global Privacy Control is on. */
+   dashboard. Sends the page path, referring site, utm tags, screen size, language and time
+   zone, then how long the page was visible and how far it was scrolled. No cookies, no
+   storage of IPs, and nothing at all when Do Not Track / Global Privacy Control is on. */
 (function () {
   var ENDPOINT = 'https://lightcode.in/api/track';
   try {
@@ -17,14 +18,47 @@
     } catch (e) { /* never break the page */ }
   }
 
+  var vid = (function () {
+    var a = new Uint8Array(12), s = '';
+    try { crypto.getRandomValues(a); } catch (e) { for (var i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256); }
+    for (var j = 0; j < a.length; j++) s += (a[j] % 36).toString(36);
+    return s + Date.now().toString(36);
+  })();
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+
   var q = new URLSearchParams(location.search);
   send({
     path: location.pathname,
     ref: document.referrer,
     utm_source: q.get('utm_source') || q.get('ref') || '',
     utm_medium: q.get('utm_medium') || '',
-    utm_campaign: q.get('utm_campaign') || ''
+    utm_campaign: q.get('utm_campaign') || '',
+    vid: vid,
+    screen: screen.width + 'x' + screen.height,
+    lang: navigator.language || '',
+    tz: tz
   });
+
+  // Visible time on the page and deepest scroll, reported when the tab is hidden or closed
+  // (the latest report wins).
+  var visibleMs = 0, since = document.visibilityState === 'visible' ? Date.now() : null, depth = 0;
+  addEventListener('scroll', function () {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    var p = h <= 0 ? 100 : Math.round((scrollY / h) * 100);
+    if (p > depth) depth = Math.min(100, p);
+  }, { passive: true });
+  function leave() {
+    var ms = visibleMs + (since !== null ? Date.now() - since : 0);
+    send({ type: 'leave', vid: vid, ms: ms, scroll: depth });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') {
+      if (since !== null) { visibleMs += Date.now() - since; since = null; }
+      leave();
+    } else if (since === null) since = Date.now();
+  });
+  addEventListener('pagehide', leave);
 
   // Clicks on links that leave the site (store, GitHub, npm, Upwork, email…) and [data-track] elements.
   document.addEventListener('click', function (e) {
