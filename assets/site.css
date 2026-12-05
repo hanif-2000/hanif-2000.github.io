@@ -578,3 +578,36 @@
   html:not([lang="en"]) .nav-links { gap: clamp(.8rem, 1.8vw, 1.6rem); }
   @media (max-width: 1320px) { html:not([lang="en"]) .nav-links a.nav-extra { display: none; } }
   @media (max-width: 1200px) { html:not([lang="en"]) .nav-links a.menu-link[href^="#"]:nth-of-type(n+3) { display: none; } }
+
+  /* Arabic and Japanese pages: script fonts (loaded on those pages by build_i18n.py) */
+  :root[lang="ar"] { --sans: "Noto Sans Arabic", "Inter", -apple-system, "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
+  :root[lang="ja"] { --sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+  :root[lang="ar"] *, :root[lang="ar"] *::before, :root[lang="ar"] *::after { letter-spacing: 0 !important; }   /* spacing breaks Arabic letter joining */
+  :root[lang="ja"] .hero h1, :root[lang="ja"] .sec-head h1, :root[lang="ja"] .sec-head h2 { letter-spacing: 0; line-height: 1.2; }
+  :root[lang="ar"] .hero h1, :root[lang="ar"] .sec-head h1, :root[lang="ar"] .sec-head h2 { line-height: 1.35; }
+
+  /* Right-to-left (Arabic): mirror the pieces that use physical left/right */
+  [dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] .oss-cmd, [dir="rtl"] .oss-term, [dir="rtl"] .mail-link { direction: ltr; unicode-bidi: isolate; }
+  [dir="rtl"] .oss-term pre, [dir="rtl"] .oss-cmd { text-align: left; }
+  [dir="rtl"] .bring-item:hover { transform: translateX(-3px); }
+  [dir="rtl"] .feat, [dir="rtl"] .oss-new { border-left: 1px solid var(--line); border-right: 3px solid var(--accent); }
+  [dir="rtl"] .oss-new { border-left: 0; }
+  [dir="rtl"] .feat-tag, [dir="rtl"] .pill, [dir="rtl"] .stars .score { margin-left: 0; margin-right: .4rem; }
+  [dir="rtl"] .p-top .pill, [dir="rtl"] .oss-dl { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .timeline::before { left: auto; right: 9.5rem; }
+  [dir="rtl"] .tl-item::before { left: auto; right: calc(9.5rem - 5px); }
+  @media (max-width: 680px) {
+    [dir="rtl"] .timeline::before { left: auto; right: 5px; }
+    [dir="rtl"] .tl-item { padding-left: 0; padding-right: 1.8rem; }
+    [dir="rtl"] .tl-item::before { left: auto; right: 0; }
+  }
+  [dir="rtl"] .f-points li, [dir="rtl"] .help li { padding-left: 0; padding-right: 1.3rem; }
+  [dir="rtl"] .f-points li::before, [dir="rtl"] .help li::before { left: auto; right: 0; }
+  [dir="rtl"] .cf select { background-position: 13px 55%, 18px 55%; padding-right: .9rem; padding-left: 2rem; }
+  [dir="rtl"] .lang-menu { right: auto; left: 0; }
+  /* Sliders scroll with LTR maths in the inline script: keep the track LTR, the cards RTL */
+  [dir="rtl"] .slider-track { direction: ltr; }
+  [dir="rtl"] .slider-track > * { direction: rtl; }
+  [dir="rtl"] .hp { left: auto; right: -9999px; }
+  [dir="rtl"] .stat .n, [dir="rtl"] .dl-n, [dir="rtl"] .oss-dl-num { direction: ltr; unicode-bidi: isolate; }   /* keep "50K+" from flipping to "+50K" */
+  [dir="rtl"] .stat .n { text-align: right; }

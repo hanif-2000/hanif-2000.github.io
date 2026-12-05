@@ -22,7 +22,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://hanif-2000.github.io'
-LANGS = {'es': 'Español', 'de': 'Deutsch', 'fr': 'Français'}
+LANGS = {'es': 'Español', 'de': 'Deutsch', 'fr': 'Français', 'pt': 'Português (Brasil)', 'ar': 'العربية', 'ja': '日本語'}
+LOCALE = {'pt': 'pt-BR'}   # URL folder -> lang / hreflang value
+
+
+def loc(l):
+    return LOCALE.get(l, l)
+
+
+RTL = {'ar'}
+# Inter has no Arabic or Japanese glyphs: load a matching Google font for those pages only
+FONTS = {'ar': 'Noto+Sans+Arabic:wght@400;500;600;700;800', 'ja': 'Noto+Sans+JP:wght@400;500;700;800'}
 PAGES = ['', 'work/', 'open-source/', 'reviews/']   # URL paths, '' = home
 
 INLINE = {'a', 'b', 'i', 'em', 'strong', 'code', 'span', 'br', 'small', 'sub', 'sup', 'time', 'abbr', 'kbd', 'wbr'}
@@ -242,7 +252,7 @@ def lang_href(lang, path):
 def switcher(cur, path):
     names = {'en': 'English', **LANGS}
     links = ''.join(
-        f'<a href="{lang_href(l, path)}" hreflang="{l}" lang="{l}"{" aria-current=\"true\"" if l == cur else ""}>{n}</a>'
+        f'<a href="{lang_href(l, path)}" hreflang="{loc(l)}" lang="{loc(l)}"{" aria-current=\"true\"" if l == cur else ""}>{n}</a>'
         for l, n in names.items())
     return (f'<details class="lang-pick"><summary aria-label="Language: {names[cur]}">'
             f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
@@ -252,7 +262,7 @@ def switcher(cur, path):
 
 def alternates(path):
     out = [f'<link rel="alternate" hreflang="en" href="{SITE}/{path}">']
-    out += [f'<link rel="alternate" hreflang="{l}" href="{SITE}/{l}/{path}">' for l in LANGS]
+    out += [f'<link rel="alternate" hreflang="{loc(l)}" href="{SITE}/{l}/{path}">' for l in LANGS]
     out.append(f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">')
     return '\n'.join(out)
 
@@ -284,7 +294,9 @@ def localize_links(src, lang, path):
     src = re.sub(r'<!--lang-switch-->.*?<!--/lang-switch-->|<!--hreflang-->.*?<!--/hreflang-->', stash, src, flags=re.S)
     src = re.sub(r'\b(href)="(/[^"]*)"', href, src)
     src = re.sub(r'\0(\d+)\0', lambda m: keep[int(m.group(1))], src)
-    src = src.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+    src = src.replace('<html lang="en">', f'<html lang="{loc(lang)}"' + (' dir="rtl"' if lang in RTL else '') + '>', 1)
+    if lang in FONTS:
+        src = src.replace('&display=swap" rel="stylesheet">', f'&family={FONTS[lang]}&display=swap" rel="stylesheet">', 1)
     src = src.replace(f'<link rel="canonical" href="{SITE}/{path}">', f'<link rel="canonical" href="{SITE}/{lang}/{path}">')
     src = src.replace(f'<meta property="og:url" content="{SITE}/{path}">', f'<meta property="og:url" content="{SITE}/{lang}/{path}">')
     return src
@@ -295,13 +307,13 @@ def write_sitemap():
     lastmod = dict(re.findall(r'<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>', old))
     rows = []
     for path in PAGES:
-        alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}{lang_href(l, path)}"/>'
+        alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{loc(l)}" href="{SITE}{lang_href(l, path)}"/>'
                        for l in ['en', *LANGS])
         alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/{path}"/>'
         for l in ['en', *LANGS]:
-            loc = f'{SITE}{lang_href(l, path)}'
-            lm = lastmod.get(loc) or lastmod.get(f'{SITE}/{path}', '')
-            rows.append(f'  <url>\n    <loc>{loc}</loc>' + (f'\n    <lastmod>{lm}</lastmod>' if lm else '') +
+            url = f'{SITE}{lang_href(l, path)}'
+            lm = lastmod.get(url) or lastmod.get(f'{SITE}/{path}', '')
+            rows.append(f'  <url>\n    <loc>{url}</loc>' + (f'\n    <lastmod>{lm}</lastmod>' if lm else '') +
                         f'\n    <changefreq>monthly</changefreq>\n    <priority>{"1.0" if not path and l == "en" else "0.8"}</priority>{alts}\n  </url>')
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
