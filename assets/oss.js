@@ -2,6 +2,8 @@
    Uses npm's public downloads API, which allows browser requests. Counts are cached in
    sessionStorage for the visit; on any failure the badges stay hidden and the static text stays. */
 (function () {
+  // Translated pages set window.I18N (scripts/build_i18n.py); English is the fallback.
+  var T = function (k) { return (window.I18N && window.I18N[k]) || k; };
   var badges = document.querySelectorAll('[data-npm]');
   if (!badges.length || !window.fetch) return;
   var fmt = function (n) { return n.toLocaleString('en-US'); };
@@ -32,12 +34,12 @@
       var s = by[b.getAttribute('data-npm')];
       if (!s || !s.total) return;
       b.innerHTML = '<span class="oss-dl-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>' +
-        '<span class="oss-dl-text"><span class="oss-dl-num">' + fmt(s.total) + '</span><span class="oss-dl-label">downloads</span></span>';
-      b.setAttribute('aria-label', fmt(s.total) + ' npm downloads');
-      if (s.week && s.week < s.total) b.title = '+' + fmt(s.week) + ' in the last 7 days';
+        '<span class="oss-dl-text"><span class="oss-dl-num">' + fmt(s.total) + '</span><span class="oss-dl-label">' + T('downloads') + '</span></span>';
+      b.setAttribute('aria-label', T('{n} npm downloads').replace('{n}', fmt(s.total)));
+      if (s.week && s.week < s.total) b.title = T('+{n} in the last 7 days').replace('{n}', fmt(s.week));
       b.hidden = false;
     });
     var label = document.querySelector('[data-npm-total]');
-    if (label && ok === names.length && total > 0) label.textContent = names.length + ' npm packages · ' + short(total) + ' downloads';
+    if (label && ok === names.length && total > 0) label.textContent = T('{n} npm packages · {d} downloads').replace('{n}', names.length).replace('{d}', short(total));
   });
 })();

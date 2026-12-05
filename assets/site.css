@@ -563,3 +563,18 @@
 .oss-dl-text { display: flex; flex-direction: column; line-height: 1.15; }
 .oss-dl-num { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
 .oss-dl-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.8); }
+
+  /* Language switcher (markup written by scripts/build_i18n.py) */
+  .lang-pick { position: relative; }
+  .lang-pick summary { list-style: none; height: 36px; display: flex; align-items: center; gap: .35rem; padding: 0 .6rem; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius); cursor: pointer; font-size: .8rem; font-weight: 600; letter-spacing: .02em; transition: border-color .15s ease; user-select: none; }
+  .lang-pick summary::-webkit-details-marker { display: none; }
+  .lang-pick summary:hover, .lang-pick[open] summary { border-color: var(--accent); }
+  .lang-pick summary svg { width: 16px; height: 16px; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 140px; padding: .3rem; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; z-index: 60; }
+  .nav-links .lang-menu a { padding: .45rem .7rem; border-radius: 6px; font-size: .86rem; color: var(--ink-2); }
+  .nav-links .lang-menu a:hover { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav-links .lang-menu a[aria-current] { color: var(--accent-ink); font-weight: 600; }
+  /* Translated pages: nav labels run ~30% longer than English, so drop the extra links earlier */
+  html:not([lang="en"]) .nav-links { gap: clamp(.8rem, 1.8vw, 1.6rem); }
+  @media (max-width: 1320px) { html:not([lang="en"]) .nav-links a.nav-extra { display: none; } }
+  @media (max-width: 1200px) { html:not([lang="en"]) .nav-links a.menu-link[href^="#"]:nth-of-type(n+3) { display: none; } }

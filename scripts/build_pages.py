@@ -5,6 +5,7 @@ The cards on each page are copied from the matching slider on the home page, so 
 pages never drift from it. Run after editing a slider on index.html:
 
     python3 scripts/build_pages.py
+    python3 scripts/build_i18n.py     # then refresh /es/ /de/ /fr/, the language switcher and the sitemap
 
 Pages use root-relative paths (/assets/...), so they work at the site root
 (hanif-2000.github.io or a custom domain).
@@ -74,6 +75,7 @@ def page(slug, title, desc, heading, sub, groups, back):
 <title>{title} — Hanif Mohammad</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{slug}/">
+<!--hreflang--><!--/hreflang-->
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}{slug}/">
 <meta property="og:title" content="{title} — Hanif Mohammad">
@@ -99,7 +101,8 @@ def page(slug, title, desc, heading, sub, groups, back):
   <div class="wrap nav-inner">
     <a href="/" class="brand"><img class="brand-avatar" src="/assets/avatar.jpg" alt="" width="36" height="36">Hanif Mohammad</a>
     <nav class="nav-links" aria-label="Primary">
-{nav}      {THEME_BTN}
+{nav}      <!--lang-switch--><!--/lang-switch-->
+      {THEME_BTN}
       <a href="/#contact" class="nav-cta">Let's talk</a>
     </nav>
   </div>
