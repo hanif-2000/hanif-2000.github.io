@@ -309,31 +309,6 @@
         <div class="slider" data-autoplay="5000" data-cols="1" aria-roledescription="carousel" aria-label="Open source packages">
           <div class="slider-track" tabindex="0">
           <article class="oss-card">
-            <div class="oss-main">
-              <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · React Native 0.70+</span></div>
-              <div class="oss-title"><h4>react-native-step-loader</h4><span class="oss-dl" data-npm="react-native-step-loader" hidden></span></div>
-              <p>A blocking modal for multi-step async work in React Native: pass your steps to <code>run()</code> and it shows each one as it runs, reports progress, warns when a step is slow, and retries from the step that failed. For uploads, AI generation, signup and checkout.</p>
-              <p class="oss-new"><b>Safe for payments:</b> earlier steps don't run again on retry, and a step marked <code>retryable: false</code> shows only Close, so a user can't pay twice. Works in Expo and bare apps, no native code.</p>
-              <div class="p-stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Accessibility</span></div>
-              <div class="p-links">
-                <a href="https://www.npmjs.com/package/react-native-step-loader" target="_blank" rel="noopener">npm ↗</a>
-                <a href="https://github.com/hanif-2000/react-native-step-loader" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="oss-term" aria-label="Example usage">
-              <div class="oss-cmd"><span>$</span> npm i react-native-step-loader</div>
-<pre>const loader = useStepLoader();
-await loader.run([
-  { label: <b class="g">'Compressing video'</b>, run: compress },
-  { label: <b class="g">'Uploading'</b>, run: upload },
-  { label: <b class="g">'Processing'</b>, run: process },
-]);
-
-<i>// Uploading fails → Try again resumes at
-// Uploading; Compressing does not run again.</i></pre>
-            </div>
-          </article>
-          <article class="oss-card">
           <div class="oss-main">
             <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · React Native 0.71+</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4><span class="oss-dl" data-npm="rn-firebase-notifications-kit" hidden></span></div>
@@ -381,28 +356,6 @@ await loader.run([
           <article class="oss-card">
             <div class="oss-main">
               <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · Node 18+</span></div>
-              <div class="oss-title"><h4>rn-privacy-manifest-check</h4><span class="oss-dl" data-npm="rn-privacy-manifest-check" hidden></span></div>
-              <p>A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.</p>
-              <p class="oss-new"><b>New in 0.3:</b> catches <code>stat()</code>-family calls in Swift, reports pods it could not scan instead of passing silently, and ships TypeScript types.</p>
-              <div class="p-stack"><span>Node.js</span><span>iOS</span><span>Privacy manifest</span><span>Expo</span><span>CLI</span></div>
-              <div class="p-links">
-                <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
-                <a href="https://github.com/hanif-2000/rn-privacy-manifest-check" target="_blank" rel="noopener">GitHub ↗</a>
-              </div>
-            </div>
-            <div class="oss-term" aria-label="Example output">
-              <div class="oss-cmd"><span>$</span> npx rn-privacy-manifest-check</div>
-<pre><b class="r">✖ MISSING</b>  System boot time
-     used by: react-native-fast-timer@3.2.0
-     fix:  add NSPrivacyAccessedAPICategorySystemBootTime
-<b class="g">✔ DECLARED</b> User defaults <i>CA92.1</i>
-
-<b class="r">✖ 1 missing, 1 invalid (3 native packages scanned).</b></pre>
-            </div>
-          </article>
-          <article class="oss-card">
-            <div class="oss-main">
-              <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · Node 18+</span></div>
               <div class="oss-title"><h4>eas-config-check</h4><span class="oss-dl" data-npm="eas-config-check" hidden></span></div>
               <p>A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.</p>
               <p class="oss-new"><b>New in 0.3:</b> reads <code>app.json</code> as JSON5 like Expo does, respects <code>platforms</code> and product flavors, and drops a long list of false alarms.</p>
@@ -420,6 +373,28 @@ await loader.run([
          fix: Set updates.url to https://u.expo.dev/7f9e2a41…
 
 <b class="r">✖ 3 errors · 0 warnings</b></pre>
+            </div>
+          </article>
+          <article class="oss-card">
+            <div class="oss-main">
+              <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · Node 18+</span></div>
+              <div class="oss-title"><h4>rn-privacy-manifest-check</h4><span class="oss-dl" data-npm="rn-privacy-manifest-check" hidden></span></div>
+              <p>A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.</p>
+              <p class="oss-new"><b>New in 0.3:</b> catches <code>stat()</code>-family calls in Swift, reports pods it could not scan instead of passing silently, and ships TypeScript types.</p>
+              <div class="p-stack"><span>Node.js</span><span>iOS</span><span>Privacy manifest</span><span>Expo</span><span>CLI</span></div>
+              <div class="p-links">
+                <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
+                <a href="https://github.com/hanif-2000/rn-privacy-manifest-check" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="oss-term" aria-label="Example output">
+              <div class="oss-cmd"><span>$</span> npx rn-privacy-manifest-check</div>
+<pre><b class="r">✖ MISSING</b>  System boot time
+     used by: react-native-fast-timer@3.2.0
+     fix:  add NSPrivacyAccessedAPICategorySystemBootTime
+<b class="g">✔ DECLARED</b> User defaults <i>CA92.1</i>
+
+<b class="r">✖ 1 missing, 1 invalid (3 native packages scanned).</b></pre>
             </div>
           </article>
           <article class="oss-card">
@@ -444,6 +419,31 @@ useTimezoneOverlap({ timeZone: <b class="g">'Asia/Kolkata'</b>,
   startInViewer:  "11:30 PM"
   endInViewer:    "11:30 AM"
   overlapMinutes: 150</pre>
+            </div>
+          </article>
+          <article class="oss-card">
+            <div class="oss-main">
+              <div class="oss-head"><span class="oss-badge">npm package</span><span class="oss-meta">MIT · zero dependencies · React Native 0.70+</span></div>
+              <div class="oss-title"><h4>react-native-step-loader</h4><span class="oss-dl" data-npm="react-native-step-loader" hidden></span></div>
+              <p>A blocking modal for multi-step async work in React Native: pass your steps to <code>run()</code> and it shows each one as it runs, reports progress, warns when a step is slow, and retries from the step that failed. For uploads, AI generation, signup and checkout.</p>
+              <p class="oss-new"><b>Safe for payments:</b> earlier steps don't run again on retry, and a step marked <code>retryable: false</code> shows only Close, so a user can't pay twice. Works in Expo and bare apps, no native code.</p>
+              <div class="p-stack"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Accessibility</span></div>
+              <div class="p-links">
+                <a href="https://www.npmjs.com/package/react-native-step-loader" target="_blank" rel="noopener">npm ↗</a>
+                <a href="https://github.com/hanif-2000/react-native-step-loader" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </div>
+            <div class="oss-term" aria-label="Example usage">
+              <div class="oss-cmd"><span>$</span> npm i react-native-step-loader</div>
+<pre>const loader = useStepLoader();
+await loader.run([
+  { label: <b class="g">'Compressing video'</b>, run: compress },
+  { label: <b class="g">'Uploading'</b>, run: upload },
+  { label: <b class="g">'Processing'</b>, run: process },
+]);
+
+<i>// Uploading fails → Try again resumes at
+// Uploading; Compressing does not run again.</i></pre>
             </div>
           </article>
           </div>
