@@ -16,6 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://hanif-2000.github.io/'
 index = (ROOT / 'index.html').read_text()
+# Package count for /open-source/, taken from the cards so it never goes stale.
+npm_count = index.count('data-npm="')
 
 
 def slider_items(label):
@@ -136,7 +138,7 @@ page('work', 'All projects', 'Mobile apps and web platforms Hanif Mohammad has s
       ('web', 'Web apps', '7 live', 'Web apps', 3)], '/#work')
 page('open-source', 'Open source', 'Open-source npm packages by Hanif Mohammad for React Native and Expo developers.',
      'Open source', 'npm packages for <i>React Native &amp; Expo.</i>',
-     [('packages', 'Packages', '5 on npm · MIT · zero dependencies', 'Open source packages', 1)], '/#work')
+     [('packages', 'Packages', f'{npm_count} on npm · MIT · zero dependencies', 'Open source packages', 1)], '/#work')
 page('reviews', 'Client reviews', 'Client reviews for Hanif Mohammad on Upwork — Top Rated Plus, 100% Job Success.',
      'Client reviews', 'What clients say <i>on Upwork.</i>',
      [('all', 'All reviews', 'Top Rated Plus · 100% Job Success', 'Client reviews', 3)], '/#reviews')
