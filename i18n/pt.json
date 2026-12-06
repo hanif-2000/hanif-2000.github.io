@@ -349,7 +349,7 @@
  "All projects": "Todos os projetos",
  "← Back to home": "← Voltar ao início",
  "Open source — Hanif Mohammad": "Código aberto — Hanif Mohammad",
- "Open-source npm packages by Hanif Mohammad for React Native and Expo developers.": "Pacotes npm de código aberto de Hanif Mohammad para desenvolvedores React Native e Expo.",
+ "Open-source npm packages by Hanif Mohammad for React Native and Expo: Firebase push notifications, Google Play 16 KB page size check, iOS privacy manifest check, Expo EAS config check, a time zone hook and a multi-step loader.": "Pacotes npm de código aberto de Hanif Mohammad para React Native e Expo: notificações push com Firebase, verificação do tamanho de página de 16 KB do Google Play, verificação do manifesto de privacidade do iOS, verificação da configuração do Expo EAS, um hook de fuso horário e um loader de várias etapas.",
  "npm packages for <i>React Native &amp; Expo.</i>": "Pacotes npm para <i>React Native &amp; Expo.</i>",
  "Packages": "Pacotes",
  "6 on npm · MIT · zero dependencies": "6 no npm · MIT · zero dependências",

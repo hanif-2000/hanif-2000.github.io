@@ -11,6 +11,7 @@ Pages use root-relative paths (/assets/...), so they work at the site root
 (hanif-2000.github.io or a custom domain).
 """
 import json
+import html as html_lib
 import re
 from pathlib import Path
 
@@ -49,7 +50,7 @@ NAV_JS = block(r"  \(function \(\) \{\n    var nav = document\.getElementById\('
 THEME_JS = block(r"  \(function \(\) \{\n    var b = document\.getElementById\('themeBtn'\).*?\n  \}\)\(\);\n")
 
 
-def page(slug, title, desc, heading, sub, groups, back):
+def page(slug, title, desc, heading, sub, groups, back, ld=None):
     file = f'/{slug}/'
     nav = ''.join(
         f'      <a href="{h}" class="menu-link{" active" if h == file else ""}{" nav-extra" if h.startswith("/#") else ""}"{" aria-current=\"page\"" if h == file else ""}>{t}</a>\n'
@@ -91,7 +92,7 @@ def page(slug, title, desc, heading, sub, groups, back):
 <link rel="stylesheet" href="/assets/site.css">
 {THEME_EARLY}
 <script type="application/ld+json">{crumbs}</script>
-<script src="/assets/track.js" defer></script>
+{ld or ""}<script src="/assets/track.js" defer></script>
 <script src="/assets/oss.js" defer></script>
 </head>
 <body>
@@ -139,9 +140,28 @@ page('work', 'All projects', 'Mobile apps and web platforms Hanif Mohammad has s
      [('featured', 'Featured projects', 'Sorted by downloads', 'Featured projects', 1),
       ('mobile', 'More mobile apps', '6 shipped · 2 live on the stores', 'More mobile apps', 3),
       ('web', 'Web apps', '7 live', 'Web apps', 3)], '/#work')
-page('open-source', 'Open source', 'Open-source npm packages by Hanif Mohammad for React Native and Expo developers.',
+def packages_ld():
+    """schema.org data for each package card, so search engines see the packages."""
+    items = []
+    for m in re.finditer(r'<article class="oss-card" id="([^"]+)">(.*?)</article>', index, re.S):
+        name, card = m.groups()
+        desc = re.sub(r'<[^>]+>', '', re.search(r'<p>(.*?)</p>', card, re.S).group(1))
+        desc = html_lib.unescape(' '.join(desc.split()))
+        items.append({"@type": "SoftwareSourceCode", "name": name, "description": desc,
+                      "url": f"{SITE}open-source/#{name}",
+                      "codeRepository": f"https://github.com/hanif-2000/{name}",
+                      "sameAs": [f"https://www.npmjs.com/package/{name}"],
+                      "programmingLanguage": "JavaScript", "runtimePlatform": "Node.js", "license": "https://opensource.org/licenses/MIT",
+                      "author": {"@type": "Person", "name": "Hanif Mohammad", "url": SITE}})
+    data = {"@context": "https://schema.org", "@type": "ItemList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": it} for i, it in enumerate(items)]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace('</', '<\\/') + '</script>\n'
+
+
+page('open-source', 'Open source', 'Open-source npm packages by Hanif Mohammad for React Native and Expo: Firebase push notifications, Google Play 16 KB page size check, iOS privacy manifest check, Expo EAS config check, a time zone hook and a multi-step loader.',
      'Open source', 'npm packages for <i>React Native &amp; Expo.</i>',
-     [('packages', 'Packages', f'{npm_count} on npm · MIT · zero dependencies', 'Open source packages', 1)], '/#work')
+     [('packages', 'Packages', f'{npm_count} on npm · MIT · zero dependencies', 'Open source packages', 1)], '/#work',
+     ld=packages_ld())
 page('reviews', 'Client reviews', 'Client reviews for Hanif Mohammad on Upwork — Top Rated Plus, 100% Job Success.',
      'Client reviews', 'What clients say <i>on Upwork.</i>',
      [('all', 'All reviews', 'Top Rated Plus · 100% Job Success', 'Client reviews', 3)], '/#reviews')

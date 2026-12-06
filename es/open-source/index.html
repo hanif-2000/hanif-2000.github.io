@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Código abierto — Hanif Mohammad</title>
-<meta name="description" content="Paquetes npm de código abierto de Hanif Mohammad para desarrolladores de React Native y Expo.">
+<meta name="description" content="Paquetes npm de código abierto de Hanif Mohammad para React Native y Expo: notificaciones push con Firebase, comprobación del tamaño de página de 16 KB de Google Play, comprobación del manifiesto de privacidad de iOS, comprobación de la configuración de Expo EAS, un hook de zonas horarias y un loader de varios pasos.">
 <link rel="canonical" href="https://hanif-2000.github.io/es/open-source/">
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://hanif-2000.github.io/open-source/">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hanif-2000.github.io/es/open-source/">
 <meta property="og:title" content="Código abierto — Hanif Mohammad">
-<meta property="og:description" content="Paquetes npm de código abierto de Hanif Mohammad para desarrolladores de React Native y Expo.">
+<meta property="og:description" content="Paquetes npm de código abierto de Hanif Mohammad para React Native y Expo: notificaciones push con Firebase, comprobación del tamaño de página de 16 KB de Google Play, comprobación del manifiesto de privacidad de iOS, comprobación de la configuración de Expo EAS, un hook de zonas horarias y un loader de varios pasos.">
 <meta property="og:image" content="https://hanif-2000.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F7F9F6">
@@ -33,6 +33,7 @@
   try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hanif Mohammad","item":"https://hanif-2000.github.io/"},{"@type":"ListItem","position":2,"name":"Open source","item":"https://hanif-2000.github.io/open-source/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","name":"rn-firebase-notifications-kit","description":"Firebase push notifications for React Native in two calls: foreground, background and killed state, Android channels, permissions on both platforms and tap-to-navigate — plus a doctor command that checks your native setup without building anything.","url":"https://hanif-2000.github.io/open-source/#rn-firebase-notifications-kit","codeRepository":"https://github.com/hanif-2000/rn-firebase-notifications-kit","sameAs":["https://www.npmjs.com/package/rn-firebase-notifications-kit"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"rn-16kb-check","description":"A CLI that checks React Native Android builds (AAB, APK, AAR) for Google Play's 16 KB page size requirement — and names the npm package behind every native library that fails, with how to fix it. Built after a client's app was rejected by Google Play for exactly this.","url":"https://hanif-2000.github.io/open-source/#rn-16kb-check","codeRepository":"https://github.com/hanif-2000/rn-16kb-check","sameAs":["https://www.npmjs.com/package/rn-16kb-check"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","name":"eas-config-check","description":"A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.","url":"https://hanif-2000.github.io/open-source/#eas-config-check","codeRepository":"https://github.com/hanif-2000/eas-config-check","sameAs":["https://www.npmjs.com/package/eas-config-check"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareSourceCode","name":"rn-privacy-manifest-check","description":"A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.","url":"https://hanif-2000.github.io/open-source/#rn-privacy-manifest-check","codeRepository":"https://github.com/hanif-2000/rn-privacy-manifest-check","sameAs":["https://www.npmjs.com/package/rn-privacy-manifest-check"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareSourceCode","name":"use-timezone-overlap","description":"A React / React Native hook that shows your working hours in the visitor's time zone — online now, today's window in their local time and how many hours your days overlap. Handles DST, half-hour offsets and overnight shifts.","url":"https://hanif-2000.github.io/open-source/#use-timezone-overlap","codeRepository":"https://github.com/hanif-2000/use-timezone-overlap","sameAs":["https://www.npmjs.com/package/use-timezone-overlap"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareSourceCode","name":"react-native-step-loader","description":"A blocking modal for multi-step async work in React Native: pass your steps to run() and it shows each one as it runs, reports progress, warns when a step is slow, and retries from the step that failed. For uploads, AI generation, signup and checkout.","url":"https://hanif-2000.github.io/open-source/#react-native-step-loader","codeRepository":"https://github.com/hanif-2000/react-native-step-loader","sameAs":["https://www.npmjs.com/package/react-native-step-loader"],"programmingLanguage":"JavaScript","runtimePlatform":"Node.js","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Hanif Mohammad","url":"https://hanif-2000.github.io/"}}}]}</script>
 <script src="/assets/track.js" defer></script>
 <script>window.I18N={"downloads": "descargas", "{n} npm downloads": "{n} descargas en npm", "+{n} in the last 7 days": "+{n} en los últimos 7 días", "{n} npm packages · {d} downloads": "{n} paquetes npm · {d} descargas"}</script>
 <script src="/assets/oss.js" defer></script>
@@ -69,7 +70,7 @@
       <div class="work-group" id="packages">
         <div class="group-label"><h3>Paquetes</h3><span class="count">6 en npm · MIT · sin dependencias</span></div>
         <div class="all-grid" data-cols="1">
-          <article class="oss-card">
+          <article class="oss-card" id="rn-firebase-notifications-kit">
           <div class="oss-main">
             <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · React Native 0.71+</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4><span class="oss-dl" data-npm="rn-firebase-notifications-kit" hidden></span></div>
@@ -92,7 +93,7 @@
 <b class="r">8 passed · 1 failed · 1 warning</b></pre>
           </div>
         </article>
-          <article class="oss-card">
+          <article class="oss-card" id="rn-16kb-check">
           <div class="oss-main">
             <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · Node 18+</span></div>
             <div class="oss-title"><h4>rn-16kb-check</h4><span class="oss-dl" data-npm="rn-16kb-check" hidden></span></div>
@@ -114,7 +115,7 @@
 <b class="r">✖ 2 of 4 64-bit libraries are not 16 KB compatible.</b></pre>
           </div>
         </article>
-          <article class="oss-card">
+          <article class="oss-card" id="eas-config-check">
             <div class="oss-main">
               <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · Node 18+</span></div>
               <div class="oss-title"><h4>eas-config-check</h4><span class="oss-dl" data-npm="eas-config-check" hidden></span></div>
@@ -136,7 +137,7 @@
 <b class="r">✖ 3 errors · 0 warnings</b></pre>
             </div>
           </article>
-          <article class="oss-card">
+          <article class="oss-card" id="rn-privacy-manifest-check">
             <div class="oss-main">
               <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · Node 18+</span></div>
               <div class="oss-title"><h4>rn-privacy-manifest-check</h4><span class="oss-dl" data-npm="rn-privacy-manifest-check" hidden></span></div>
@@ -158,7 +159,7 @@
 <b class="r">✖ 1 missing, 1 invalid (3 native packages scanned).</b></pre>
             </div>
           </article>
-          <article class="oss-card">
+          <article class="oss-card" id="use-timezone-overlap">
             <div class="oss-main">
               <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · React 16.8+</span></div>
               <div class="oss-title"><h4>use-timezone-overlap</h4><span class="oss-dl" data-npm="use-timezone-overlap" hidden></span></div>
@@ -182,7 +183,7 @@ useTimezoneOverlap({ timeZone: <b class="g">'Asia/Kolkata'</b>,
   overlapMinutes: 150</pre>
             </div>
           </article>
-          <article class="oss-card">
+          <article class="oss-card" id="react-native-step-loader">
             <div class="oss-main">
               <div class="oss-head"><span class="oss-badge">paquete npm</span><span class="oss-meta">MIT · sin dependencias · React Native 0.70+</span></div>
               <div class="oss-title"><h4>react-native-step-loader</h4><span class="oss-dl" data-npm="react-native-step-loader" hidden></span></div>
