@@ -90,6 +90,16 @@
   .nav-links a, .brand { white-space: nowrap; }
   @media (max-width: 1040px) { .nav-links a.nav-extra { display: none; } }
   @media (max-width: 720px) { .nav-links a.menu-link { display: none; } }
+  /* Phones: photo, name, language, theme and the button must share one row without pushing the page wider. */
+  @media (max-width: 480px) {
+    .nav-inner { gap: .5rem; }
+    .brand { gap: .5rem; font-size: .88rem; min-width: 0; overflow: hidden; }
+    .nav-links, html:not([lang="en"]) .nav-links { gap: .5rem; flex: none; }
+    .lang-pick summary { width: 36px; padding: 0; justify-content: center; gap: 0; }
+    .lang-pick summary svg { display: none; }
+    .nav-cta { padding: .5rem .55rem; }
+  }
+  @media (max-width: 380px) { .brand-avatar { display: none; } }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; font-size: .93rem; font-weight: 600; padding: .85rem 1.35rem; border-radius: var(--radius); transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .2s ease; }

@@ -8,7 +8,7 @@
 
    VERSION is written by scripts/build_i18n.py from the site's files. A new version makes the
    browser install this worker again and drop the previous cache. */
-const VERSION = '2d5f8b658633';
+const VERSION = '08bc88ea1297';
 const CACHE = 'site-' + VERSION;
 const OFFLINE = '/offline.html';
 const CORE = [
