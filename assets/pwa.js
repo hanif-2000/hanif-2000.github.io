@@ -33,7 +33,7 @@ if ('serviceWorker' in navigator) {
       deferred = null;
       e.prompt();
       e.userChoice.then(function (choice) { if (choice && choice.outcome === 'accepted') btn.hidden = true; else deferred = e; }, function () {});
-    } else if (hint) {
+    } else if (ios && hint) {
       hint.hidden = !hint.hidden;
     }
   });
