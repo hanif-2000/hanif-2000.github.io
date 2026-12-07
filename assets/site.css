@@ -487,6 +487,12 @@
   .socials .arr { display: none; }
 
   footer.site { padding-block: 2.2rem 2.8rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: .82rem; color: var(--muted); }
+  footer.site { align-items: center; }
+  .install-btn { font: inherit; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; height: 36px; padding: 0 .8rem; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius); cursor: pointer; transition: border-color .15s ease; }
+  .install-btn:hover { border-color: var(--accent); }
+  .install-btn svg { width: 16px; height: 16px; }
+  .install-btn[hidden], .install-hint[hidden] { display: none; }
+  .install-hint { flex-basis: 100%; margin: 0; color: var(--ink-2); }
 
   /* reveal */
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }

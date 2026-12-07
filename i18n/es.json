@@ -359,5 +359,7 @@
  "js:downloads": "descargas",
  "js:{n} npm downloads": "{n} descargas en npm",
  "js:+{n} in the last 7 days": "+{n} en los últimos 7 días",
- "js:{n} npm packages · {d} downloads": "{n} paquetes npm · {d} descargas"
+ "js:{n} npm packages · {d} downloads": "{n} paquetes npm · {d} descargas",
+ "Install app": "Instalar app",
+ "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "En iPhone o iPad: toca el botón Compartir y luego «Añadir a pantalla de inicio»."
 }
