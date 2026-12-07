@@ -146,10 +146,15 @@
   .photo-badge { left: auto; right: -18px; bottom: auto; top: 26px; }
   @media (max-width: 880px) { .phone { left: -10px; bottom: -24px; width: 104px; border-radius: 20px; padding: 5px; } .phone-screen { border-radius: 15px; } .phone-notch { top: 8px; width: 32px; height: 9px; margin-left: -16px; } .phone-label { display: none; } .photo-badge { right: 8px; } }
   @media (prefers-reduced-motion: reduce) { .phone-screen img { transition: none; } }
-  .stats { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-  .stat { padding: 1.3rem 1.4rem; background: var(--surface); }
+  /* Big-number stats: small label on top, large number under it, hairlines between columns, no cards. */
+  .stats { margin-top: clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); row-gap: 2.2rem; }
+  .stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: 1.3rem .6rem; border-inline-start: 1px solid var(--line-strong); }
+  .stats-note { margin: 1.5rem 0 0; font-size: clamp(1.25rem, 2.6vw, 1.9rem); letter-spacing: -0.02em; color: var(--muted); }
+  @media (min-width: 1001px) { .stat:first-child { border-inline-start: 0; padding-inline-start: 0; } }
+  @media (min-width: 561px) and (max-width: 1000px) { .stat:nth-child(3n+1) { border-inline-start: 0; padding-inline-start: 0; } }
+  @media (max-width: 560px) { .stat:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; } }
   .stat .n { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1; display: block; font-variant-numeric: tabular-nums; }
-  .stat .l { margin-top: .45rem; display: block; font-size: .8rem; color: var(--muted); }
+  .stat .l { display: block; font-size: .8rem; color: var(--muted); }
   @media (max-width: 1000px) { .stats { grid-template-columns: repeat(3, minmax(0,1fr)); } }
   @media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
@@ -505,7 +510,7 @@
   .sec-head h1, .sec-head h2 { font-weight: 800; font-size: clamp(1.8rem, 4.4vw, 2.8rem); line-height: 1.1; letter-spacing: -0.03em; }
   .contact h2 { font-weight: 800; font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.03em; }
   .group-label h3 { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
-  .stat .n { font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; }
+  .stat .n { margin-top: .7rem; font-weight: 400; font-size: clamp(2.4rem, 4vw, 3.2rem); letter-spacing: -0.045em; }
   .p-tile { font-style: normal; font-weight: 700; font-size: 1.3rem; }
   .review blockquote { font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
   .label { letter-spacing: .1em; font-weight: 600; }

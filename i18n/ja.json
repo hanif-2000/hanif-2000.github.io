@@ -361,5 +361,6 @@
  "js:+{n} in the last 7 days": "過去7日間で +{n}",
  "js:{n} npm packages · {d} downloads": "npm パッケージ {n}件 · {d} ダウンロード",
  "Install app": "アプリをインストール",
- "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "iPhone・iPad の場合：共有ボタンをタップし、「ホーム画面に追加」を選びます。"
+ "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "iPhone・iPad の場合：共有ボタンをタップし、「ホーム画面に追加」を選びます。",
+ "and counting.": "さらに更新中。"
 }

@@ -361,5 +361,6 @@
  "js:+{n} in the last 7 days": "+{n} in den letzten 7 Tagen",
  "js:{n} npm packages · {d} downloads": "{n} npm-Pakete · {d} Downloads",
  "Install app": "App installieren",
- "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "Auf iPhone oder iPad: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“."
+ "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "Auf iPhone oder iPad: Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+ "and counting.": "Tendenz steigend."
 }
