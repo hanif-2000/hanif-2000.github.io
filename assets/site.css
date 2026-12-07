@@ -97,7 +97,7 @@
     .nav-links, html:not([lang="en"]) .nav-links { gap: .4rem; flex: none; }
     .lang-pick summary { width: 36px; padding: 0; justify-content: center; gap: 0; }
     .lang-pick summary svg { display: none; }
-    .nav-cta { padding: .5rem .55rem; }
+    .nav-links a.nav-cta { padding: .5rem .55rem; font-size: .84rem; }
   }
   @media (max-width: 380px) { .brand-avatar { display: none; } }
 
