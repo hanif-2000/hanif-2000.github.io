@@ -89,6 +89,8 @@
   .nav-cta:hover { background: var(--accent); }
   .nav-links a, .brand { white-space: nowrap; }
   @media (max-width: 1040px) { .nav-links a.nav-extra { display: none; } }
+  /* Tablets: six English links don't fit beside the language and "Let's talk" buttons. */
+  @media (max-width: 900px) { .nav-links a.menu-link:nth-of-type(n+5) { display: none; } }
   @media (max-width: 720px) { .nav-links a.menu-link { display: none; } }
   /* Phones: photo, name, language, theme and the button must share one row without pushing the page wider. */
   @media (max-width: 480px) {
