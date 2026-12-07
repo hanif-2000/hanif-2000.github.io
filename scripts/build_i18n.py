@@ -276,6 +276,27 @@ def fill_markers(src, lang, path):
     return src
 
 
+def stamp_sw():
+    """Write a version into sw.js from the site's pages and assets, so a deploy that changes any
+    of them makes browsers drop the old offline cache. posts.json and post images are left out:
+    they change without a rebuild and are fetched network-first / under new file names."""
+    import hashlib
+    h = hashlib.sha256()
+    files = [p for p in ROOT.rglob('*') if p.is_file()
+             and p.suffix in {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.webmanifest'}
+             and not {'.git', 'scripts', 'i18n', 'node_modules'} & set(p.relative_to(ROOT).parts)
+             and p.relative_to(ROOT).parts[:2] != ('assets', 'posts')
+             and p.name != 'sw.js']
+    for p in sorted(files):
+        h.update(str(p.relative_to(ROOT)).encode())
+        h.update(p.read_bytes())
+    sw = ROOT / 'sw.js'
+    src, n = re.subn(r"const VERSION = '[^']*';", f"const VERSION = '{h.hexdigest()[:12]}';", sw.read_text(), count=1)
+    assert n == 1, 'VERSION line not found in sw.js'
+    sw.write_text(src)
+    print('sw.js version', h.hexdigest()[:12])
+
+
 def localize_links(src, lang, path):
     def href(m):
         attr, url = m.group(1), m.group(2)
@@ -377,6 +398,7 @@ def main():
         missing_all += [f'{lang}\t{k}' for k in uniq]
     (i18n / 'missing.txt').write_text('\n'.join(missing_all) + ('\n' if missing_all else ''))
     write_sitemap()
+    stamp_sw()
     if check and missing_all:
         sys.exit(1)
 
