@@ -362,5 +362,6 @@
  "js:{n} npm packages · {d} downloads": "{n} pacotes npm · {d} downloads",
  "Install app": "Instalar app",
  "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "No iPhone ou iPad: toque no botão Compartilhar e depois em “Adicionar à Tela de Início”.",
- "and counting.": "e contando."
+ "and counting.": "e contando.",
+ "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "Meu estúdio: <a href=\"https://lightcode.in/\">LightCode</a>"
 }

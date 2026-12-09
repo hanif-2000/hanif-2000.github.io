@@ -362,5 +362,6 @@
  "js:{n} npm packages · {d} downloads": "npm パッケージ {n}件 · {d} ダウンロード",
  "Install app": "アプリをインストール",
  "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "iPhone・iPad の場合：共有ボタンをタップし、「ホーム画面に追加」を選びます。",
- "and counting.": "さらに更新中。"
+ "and counting.": "さらに更新中。",
+ "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "運営スタジオ：<a href=\"https://lightcode.in/\">LightCode</a>"
 }
