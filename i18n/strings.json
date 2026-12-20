@@ -239,6 +239,7 @@
  "CLI",
  "CI on macOS · Linux · Windows",
  "Try it in your browser ↗",
+ "Read the guide ↗",
  "eas-config-check",
  "A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.",
  "<b>New in 0.3:</b> reads <code>app.json</code> as JSON5 like Expo does, respects <code>platforms</code> and product flavors, and drops a long list of false alarms.",

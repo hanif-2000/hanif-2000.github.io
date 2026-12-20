@@ -180,6 +180,7 @@
  "ELF parsing": "Analyse ELF",
  "CI on macOS · Linux · Windows": "CI sur macOS · Linux · Windows",
  "Try it in your browser ↗": "Essayer dans le navigateur ↗",
+ "Read the guide ↗": "Lire le guide ↗",
  "A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.": "Une CLI qui repère les incohérences de configuration Expo / EAS (projectId, slug, bundle IDs, URL des updates, profils eas.json et projets natifs versionnés) avant qu’elles ne cassent un build, une mise à jour ou les notifications push.",
  "<b>New in 0.3:</b> reads <code>app.json</code> as JSON5 like Expo does, respects <code>platforms</code> and product flavors, and drops a long list of false alarms.": "<b>Nouveau dans la 0.3 :</b> lit <code>app.json</code> en JSON5 comme Expo, respecte <code>platforms</code> et les product flavors, et supprime une longue liste de fausses alertes.",
  "A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.": "Une CLI qui trouve quels paquets React Native utilisent les « required reason APIs » d’Apple et vérifie que votre PrivacyInfo.xcprivacy les déclare avec les bons codes de justification, avant qu’App Store Connect ne vous écrive à ce sujet.",

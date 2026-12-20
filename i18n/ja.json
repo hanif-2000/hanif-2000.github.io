@@ -180,6 +180,7 @@
  "ELF parsing": "ELF 解析",
  "CI on macOS · Linux · Windows": "macOS · Linux · Windows で CI",
  "Try it in your browser ↗": "ブラウザで試す ↗",
+ "Read the guide ↗": "ガイドを読む ↗",
  "A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.": "Expo / EAS の設定の不一致（projectId、slug、バンドル ID、updates の URL、eas.json のプロファイル、コミットされたネイティブプロジェクト）を、ビルドやアップデート、プッシュ通知が壊れる前に見つける CLI。",
  "<b>New in 0.3:</b> reads <code>app.json</code> as JSON5 like Expo does, respects <code>platforms</code> and product flavors, and drops a long list of false alarms.": "<b>0.3 の新機能:</b> Expo と同じく <code>app.json</code> を JSON5 として読み込み、<code>platforms</code> とプロダクトフレーバーを考慮し、多くの誤検知を解消。",
  "A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.": "Apple の Required Reason API を使っている React Native パッケージを見つけ、PrivacyInfo.xcprivacy が正しい理由コードで宣言しているかを、App Store Connect からメールが来る前に確認する CLI。",
