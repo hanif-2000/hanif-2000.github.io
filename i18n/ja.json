@@ -364,5 +364,8 @@
  "Install app": "アプリをインストール",
  "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "iPhone・iPad の場合：共有ボタンをタップし、「ホーム画面に追加」を選びます。",
  "and counting.": "さらに更新中。",
- "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "運営スタジオ：<a href=\"https://lightcode.in/\">LightCode</a>"
+ "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "運営スタジオ：<a href=\"https://lightcode.in/\">LightCode</a>",
+ "A new version of this site is available.": "このサイトの新しいバージョンがあります。",
+ "Refresh": "更新",
+ "Close": "閉じる"
 }

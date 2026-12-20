@@ -364,5 +364,8 @@
  "Install app": "Instalar app",
  "On iPhone or iPad: tap the Share button, then “Add to Home Screen”.": "En iPhone o iPad: toca el botón Compartir y luego «Añadir a pantalla de inicio».",
  "and counting.": "y sumando.",
- "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "Mi estudio: <a href=\"https://lightcode.in/\">LightCode</a>"
+ "My studio: <a href=\"https://lightcode.in/\">LightCode</a>": "Mi estudio: <a href=\"https://lightcode.in/\">LightCode</a>",
+ "A new version of this site is available.": "Hay una nueva versión de este sitio disponible.",
+ "Refresh": "Actualizar",
+ "Close": "Cerrar"
 }
