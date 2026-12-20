@@ -73,6 +73,17 @@
     } else if (since === null) since = Date.now();
   });
   addEventListener('pagehide', leave);
+  // Heartbeat: Safari on iOS often drops the report sent as the page closes, which left real
+  // visits at 0 seconds. While the page is visible, time and scroll are also sent at 15 s, 30 s,
+  // 60 s and then every minute, for up to 10 minutes; the server keeps the latest report.
+  var nextBeat = 15000;
+  setInterval(function () {
+    if (since === null || nextBeat > 600000) return;
+    var ms = visibleMs + (Date.now() - since);
+    if (ms < nextBeat) return;
+    nextBeat = ms < 60000 ? nextBeat * 2 : nextBeat + 60000;
+    leave();
+  }, 5000);
 
   // Clicks on links that leave the site (store, GitHub, npm, Upwork, email…) and [data-track] elements.
   document.addEventListener('click', function (e) {
