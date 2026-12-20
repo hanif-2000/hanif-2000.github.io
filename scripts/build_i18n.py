@@ -33,7 +33,7 @@ def loc(l):
 RTL = {'ar'}
 # Inter has no Arabic or Japanese glyphs: load a matching Google font for those pages only
 FONTS = {'ar': 'Noto+Sans+Arabic:wght@400;500;600;700;800', 'ja': 'Noto+Sans+JP:wght@400;500;700;800'}
-PAGES = ['', 'work/', 'open-source/', 'reviews/']   # URL paths, '' = home
+PAGES = ['', 'work/', 'open-source/', 'reviews/', 'privacy/']   # URL paths, '' = home
 
 INLINE = {'a', 'b', 'i', 'em', 'strong', 'code', 'span', 'br', 'small', 'sub', 'sup', 'time', 'abbr', 'kbd', 'wbr'}
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'wbr', 'source', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'use', 'stop', 'ellipse'}
@@ -302,7 +302,7 @@ def localize_links(src, lang, path):
         attr, url = m.group(1), m.group(2)
         if url.startswith('/assets/') or url.startswith('/posts.json') or url.startswith('//'):
             return m.group(0)
-        if url == '/' or re.match(r'/(work|open-source|reviews)/|/#', url):
+        if url == '/' or re.match(r'/(work|open-source|reviews|privacy)/|/#', url):
             return f'{attr}="/{lang}{url}"'
         return m.group(0)
 

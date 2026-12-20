@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the "View all" pages (/work/, /open-source/, /reviews/) from index.html.
+"""Build the "View all" pages (/work/, /open-source/, /reviews/) and /privacy/ from index.html.
 
 The cards on each page are copied from the matching slider on the home page, so the
 pages never drift from it. Run after editing a slider on index.html:
@@ -50,7 +50,7 @@ NAV_JS = block(r"  \(function \(\) \{\n    var nav = document\.getElementById\('
 THEME_JS = block(r"  \(function \(\) \{\n    var b = document\.getElementById\('themeBtn'\).*?\n  \}\)\(\);\n")
 
 
-def page(slug, title, desc, heading, sub, groups, back, ld=None):
+def page(slug, title, desc, heading, sub, groups, back, ld=None, content=''):
     file = f'/{slug}/'
     nav = ''.join(
         f'      <a href="{h}" class="menu-link{" active" if h == file else ""}{" nav-extra" if h.startswith("/#") else ""}"{" aria-current=\"page\"" if h == file else ""}>{t}</a>\n'
@@ -120,7 +120,7 @@ def page(slug, title, desc, heading, sub, groups, back, ld=None):
         <span class="label">{heading}</span>
         <h1>{sub}</h1>
       </div>
-{body}    </div>
+{body}{content}    </div>
   </section>
 </main>
 
@@ -168,3 +168,27 @@ page('open-source', 'Open source', 'Open-source npm packages by Hanif Mohammad f
 page('reviews', 'Client reviews', 'Client reviews for Hanif Mohammad on Upwork — Top Rated Plus, 100% Job Success.',
      'Client reviews', 'What clients say <i>on Upwork.</i>',
      [('all', 'All reviews', 'Top Rated Plus · 100% Job Success', 'Client reviews', 3)], '/#reviews')
+
+# Privacy page. Keep it in step with what the site really does: assets/track.js (and the
+# lightcode.in endpoint it reports to), the contact form, assets/oss.js, sw.js and the fonts.
+PRIVACY = '''      <div class="legal">
+        <p>This is the personal site of Hanif Mohammad, a developer in Rajasthan, India. It has no accounts, no ads and no cookies.</p>
+        <p class="legal-date">Last updated: 20 December 2026</p>
+        <h2>When you send a message</h2>
+        <p>The contact form sends your name, email, the project type and budget you choose, and your message to my inbox through FormSubmit, a form-to-email service. I use it only to reply to you.</p>
+        <h2>Visit statistics</h2>
+        <p>Visits are counted with my own simple analytics, run on my studio site lightcode.in, not Google Analytics or advertising trackers. For each page view it stores the page, the referring website, campaign tags, the country, region and city given by the host, browser and operating system names, screen size, language, time zone, time on the page and how far you scrolled. Clicks on links to other sites are counted too.</p>
+        <p>Your IP address and full browser string are not stored. They are combined with a secret value that changes every day into a one-way code, so a visit can be counted for one day without identifying you.</p>
+        <p>Browsers that send Do Not Track or Global Privacy Control are not counted at all, and neither are browsers that report they are run by automation software.</p>
+        <h2>Kept in your browser</h2>
+        <p>Your light or dark theme choice, the npm download counts for the current tab, and an offline copy of the pages are kept in your browser. None of it is sent anywhere.</p>
+        <h2>Other services</h2>
+        <p>GitHub Pages hosts this site and Google Fonts serves the typeface; like any web server, both receive your IP address when a page loads. Download counts come from the public npm API, and the time zone demo on the home page loads its code from jsDelivr. The visit statistics are stored with Vercel and Neon, which host lightcode.in. I do not sell your data or use it for advertising.</p>
+        <h2>How long it is kept</h2>
+        <p>Visit statistics are deleted automatically after two years. Messages stay in my inbox for as long as I need them for your project.</p>
+        <h2>Your choices</h2>
+        <p>Write to <a href="mailto:thehanifmohammad@gmail.com">thehanifmohammad@gmail.com</a> to see, correct or delete what I hold about you. If you turn off JavaScript, no visit statistics are recorded and the site still works.</p>
+      </div>
+'''
+page('privacy', 'Privacy', 'What hanif-2000.github.io collects and why: contact form messages, cookie-free visit statistics, and the outside services the site loads.',
+     'Privacy', 'What this site collects, <i>and why.</i>', [], '/', content=PRIVACY)

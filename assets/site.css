@@ -362,6 +362,11 @@
   .page-intro { padding-top: clamp(2rem, 6vw, 3.5rem); }
   .back-link { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1.4rem; font-size: .9rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; }
   .back-link:hover { text-decoration: underline; }
+  .legal { max-width: 46rem; margin-top: 2rem; color: var(--ink-2); line-height: 1.65; }
+  .legal h2 { margin: 2.2rem 0 .6rem; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+  .legal p { margin: 0 0 .9rem; }
+  .legal a { color: var(--accent-ink); }
+  .legal-date { font-size: .85rem; color: var(--muted); }
   .page-intro .work-group + .work-group { margin-top: clamp(2.5rem, 6vw, 4rem); }
   .page-intro .work-group[id] { scroll-margin-top: 88px; }
   .oss-card[id] { scroll-margin-top: 88px; }
