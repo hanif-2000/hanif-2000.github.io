@@ -426,6 +426,7 @@
   .cert { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: .88rem; color: inherit; text-decoration: none; background: var(--bg); }
   a.cert:hover { border-color: var(--accent); color: var(--accent-ink); }
   a.cert::after { content: "↗"; font-size: .75rem; color: var(--muted); }
+  .cert-roles { display: flex; flex-wrap: wrap; gap: .5rem; }
   .cert-role { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
   .cert-role span { font-weight: 400; color: var(--muted); font-size: .8rem; }
 
