@@ -142,7 +142,7 @@ page('work', 'All projects', 'Mobile apps and web platforms Hanif Mohammad has s
      'All projects', 'Apps and platforms <i>shipped to production.</i>',
      [('featured', 'Featured projects', 'Sorted by downloads', 'Featured projects', 1),
       ('mobile', 'More mobile apps', '6 shipped · 2 live on the stores', 'More mobile apps', 3),
-      ('web', 'Web apps', '7 live', 'Web apps', 3)], '/#work')
+      ('web', 'Web apps', '7 shipped', 'Web apps', 3)], '/#work')
 def packages_ld():
     """schema.org data for each package card, so search engines see the packages."""
     items = []

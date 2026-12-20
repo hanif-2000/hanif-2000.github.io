@@ -200,7 +200,6 @@
             <div class="dl-badge sm"><span class="dl-n">5K+</span><span class="dl-l">downloads</span><span class="dl-r">★ 4.3</span></div>
             <p>A free-to-play, skill-based trivia app — answer questions, earn points, climb the leaderboard and win cash prizes, with optional in-app purchases.</p>
             <div class="p-links">
-              <a href="https://apps.apple.com/in/app/kash-game/id6747952388" target="_blank" rel="noopener">App Store ↗</a>
               <a href="https://play.google.com/store/apps/details?id=com.kash.user" target="_blank" rel="noopener">Google Play ↗</a>
             </div>
           </article>
@@ -256,7 +255,7 @@
       </div>
 
       <div class="work-group reveal">
-        <div class="group-label"><h3>Web apps</h3><span class="count">7 live</span></div>
+        <div class="group-label"><h3>Web apps</h3><span class="count">7 shipped</span></div>
         <div class="slider" data-autoplay="5000" data-cols="3" aria-roledescription="carousel" aria-label="Web apps">
           <div class="slider-track" tabindex="0">
 
@@ -299,7 +298,6 @@
             <div class="p-top"><span class="p-tile t2" aria-hidden="true">J</span><span class="p-cat">Web · Interactive</span></div>
             <h4>Jockey Driver Challenge</h4>
             <p>A gamified driver-challenge web experience with an engaging, interactive front end.</p>
-            <div class="p-links"><a href="https://jockeydriverchallenge.com/" target="_blank" rel="noopener">Visit site ↗</a></div>
           </article>
 
           <article class="project">
@@ -320,7 +318,7 @@
         </div>
       </div>
       <div class="work-group reveal">
-        <div class="group-label"><h3>Open source</h3><span class="count" data-npm-total>6 npm packages · 4.6K+ downloads</span></div>
+        <div class="group-label"><h3>Open source</h3><span class="count" data-npm-total>6 npm packages · 9.5K+ downloads</span></div>
         <div class="slider" data-autoplay="5000" data-cols="1" aria-roledescription="carousel" aria-label="Open source packages">
           <div class="slider-track" tabindex="0">
           <article class="oss-card" id="rn-firebase-notifications-kit">
@@ -710,7 +708,7 @@ await loader.run([
           </div>
           <div class="bring-item">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
-            <div><h3>Performance optimisation</h3><p>Proven record of improving load times by up to 40%.</p></div>
+            <div><h3>Performance optimisation</h3><p>Profiling and fixing slow screens, heavy bundles and janky lists.</p></div>
           </div>
           <div class="bring-item">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span>
@@ -839,7 +837,7 @@ await loader.run([
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="label"><span class="num">07</span> Posts</span>
-        <h2>Notes from the work, <i>posted daily.</i></h2>
+        <h2>Notes from <i>the work.</i></h2>
       </div>
       <div class="posts-grid" id="postsGrid" aria-live="polite"></div>
       <div class="posts-foot">
@@ -865,7 +863,7 @@ await loader.run([
             <div class="tz-row"><span class="tz-k">My time</span><span class="tz-v" id="tzMe">—</span><span class="tz-z">India · IST</span></div>
             <div class="tz-row" id="tzYouRow"><span class="tz-k">Your time</span><span class="tz-v" id="tzYou">—</span><span class="tz-z" id="tzYouZ"></span></div>
             <p class="tz-diff" id="tzDiff" hidden></p>
-            <p class="tz-note" id="tzNote"><b>● Available 24/7</b> — message me any time, in any time zone.</p>
+            <p class="tz-note" id="tzNote"><b>● Message me any time</b> — I reply within 24 hours, wherever you are.</p>
             <a class="tz-pkg" id="tzPkg" href="https://www.npmjs.com/package/use-timezone-overlap" target="_blank" rel="noopener" hidden>Powered by my npm package <code>use-timezone-overlap</code> ↗</a>
           </div>
         </div>
@@ -885,7 +883,7 @@ await loader.run([
           </div>
         </div>
         <form class="cform" id="cform" action="https://formsubmit.co/76a64b78fdd1934cc1b527df7a688e63" method="POST" novalidate>
-          <div class="cform-head"><span class="label">Send a message</span><span class="cform-sub">Tell me about your app — I usually reply within a few hours.</span></div>
+          <div class="cform-head"><span class="label">Send a message</span><span class="cform-sub">Tell me about your app — I reply within 24 hours.</span></div>
           <input type="hidden" name="_subject" value="New enquiry from hanif-2000.github.io">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -1214,7 +1212,7 @@ await loader.run([
       fetch('https://formsubmit.co/ajax/76a64b78fdd1934cc1b527df7a688e63', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
         .then(function (res) {
-          if (res.ok && String(res.j.success) === 'true') { f.reset(); say('Thanks! Your message is on its way — I’ll reply within a day.', 'ok'); return; }
+          if (res.ok && String(res.j.success) === 'true') { f.reset(); say('Thanks! Your message is on its way — I’ll reply within 24 hours.', 'ok'); return; }
           var m = (res.j && res.j.message) || '';
           if (window.console) console.warn('Contact form:', m || ('HTTP ' + res.status));
           if (/activat/i.test(m)) { say('The form is being set up — please email thehanifmohammad@gmail.com for now.', 'err'); return; }
@@ -1250,7 +1248,7 @@ await loader.run([
 <script type="module">
   // Contact widget, powered by my own npm package (pinned version). If the CDN is
   // unreachable, the plain script above keeps showing both clocks.
-  import { getOverlap } from 'https://cdn.jsdelivr.net/npm/use-timezone-overlap@0.1.0/src/core.js';
+  import { getOverlap } from 'https://cdn.jsdelivr.net/npm/use-timezone-overlap@0.2.2/src/core.js';
   var me = document.getElementById('tzMe'), you = document.getElementById('tzYou');
   var diff = document.getElementById('tzDiff'), pkg = document.getElementById('tzPkg');
   function span(m) { var h = Math.floor(m / 60), r = m % 60; return (h ? h + ' h' : '') + (h && r ? ' ' : '') + (r ? r + ' min' : ''); }
