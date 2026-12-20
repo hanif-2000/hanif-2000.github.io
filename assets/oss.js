@@ -10,16 +10,23 @@
   var short = function (n) { return n >= 1000 ? (Math.floor(n / 100) / 10).toFixed(1).replace(/\.0$/, '') + 'K+' : String(n); };
   var day = function (d) { return d.toISOString().slice(0, 10); };
   var end = new Date();
-  var start = new Date(end.getTime() - 540 * 86400000); // npm allows up to 18 months per request
+  // All-time totals: count from before the first package was published (26 Nov 2026).
+  // npm allows at most 18 months per request, so longer spans are summed in chunks.
+  var FIRST = new Date('2026-11-01T00:00:00Z'), SPAN = 540 * 86400000;
 
   function stats(pkg) {
-    var key = 'npm-dl:' + pkg;
+    var key = 'npm-dl2:' + pkg;
     try { var hit = JSON.parse(sessionStorage.getItem(key) || 'null'); if (hit) return Promise.resolve(hit); } catch (e) {}
     var get = function (range) {
       return fetch('https://api.npmjs.org/downloads/point/' + range + '/' + pkg).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function (j) { return Number(j.downloads) || 0; });
     };
-    return Promise.all([get(day(start) + ':' + day(end)), get('last-week')]).then(function (v) {
-      var s = { total: v[0], week: v[1] };
+    var ranges = [];
+    for (var a = FIRST.getTime(); a <= end.getTime(); a += SPAN + 86400000) {
+      ranges.push(day(new Date(a)) + ':' + day(new Date(Math.min(a + SPAN, end.getTime()))));
+    }
+    return Promise.all(ranges.map(get).concat([get('last-week')])).then(function (v) {
+      var week = v.pop(), total = v.reduce(function (x, y) { return x + y; }, 0);
+      var s = { total: total, week: week };
       try { sessionStorage.setItem(key, JSON.stringify(s)); } catch (e) {}
       return s;
     });
