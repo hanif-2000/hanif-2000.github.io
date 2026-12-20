@@ -180,6 +180,7 @@
  "ELF parsing": "تحليل ELF",
  "CI on macOS · Linux · Windows": "تكامل مستمر على macOS · Linux · Windows",
  "Try it in your browser ↗": "جرّبها في المتصفح ↗",
+ "Read the guide ↗": "اقرأ الدليل ↗",
  "A CLI that catches Expo / EAS config mismatches — projectId, slug, bundle IDs, updates URL, eas.json profiles and committed native projects — before they break a build, an update or push notifications.": "أداة سطر أوامر (CLI) تكتشف تعارضات إعدادات Expo / EAS ‏(projectId و slug ومعرّفات الحزم ورابط التحديثات وملفات eas.json والمشاريع الأصلية المضافة إلى المستودع) قبل أن تُفسد عملية بناء أو تحديثًا أو الإشعارات الفورية.",
  "<b>New in 0.3:</b> reads <code>app.json</code> as JSON5 like Expo does, respects <code>platforms</code> and product flavors, and drops a long list of false alarms.": "<b>الجديد في 0.3:</b> تقرأ <code>app.json</code> بصيغة JSON5 كما يفعل Expo، وتراعي <code>platforms</code> ونكهات المنتج، وتتخلّص من قائمة طويلة من الإنذارات الكاذبة.",
  "A CLI that finds which React Native packages use Apple's required reason APIs and checks that your PrivacyInfo.xcprivacy declares them — with the right reason codes — before App Store Connect emails you about it.": "أداة سطر أوامر (CLI) تكتشف حزم React Native التي تستخدم واجهات Apple المطلوب تبريرها (Required Reason APIs)، وتتحقق من أن ملف PrivacyInfo.xcprivacy يعلن عنها برموز التبرير الصحيحة، قبل أن يراسلك App Store Connect بشأنها.",
