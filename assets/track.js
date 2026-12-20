@@ -1,12 +1,26 @@
 /* Cookie-free visit counter for hanif-2000.github.io, reported to the LightCode analytics
    dashboard. Sends the page path, referring site, utm tags, screen size, language and time
    zone, then how long the page was visible and how far it was scrolled. No cookies, no
-   storage of IPs, and nothing at all when Do Not Track / Global Privacy Control is on. */
+   storage of IPs, and nothing at all when Do Not Track / Global Privacy Control is on, when the
+   browser reports automation (navigator.webdriver), or in the owner's ?notrack browsers. */
 (function () {
   var ENDPOINT = 'https://lightcode.in/api/track';
   try {
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl) return;
     if (!/(^|\.)hanif-2000\.github\.io$/.test(location.hostname)) return; // not on local previews
+    // Certain non-visitors only: a browser that reports automation software, or the owner's own
+    // browser opted out by opening any page with ?notrack (undo with ?notrack=off).
+    if (navigator.webdriver === true) return;
+    var optedOut = false;
+    try {
+      var nq = new URLSearchParams(location.search);
+      if (nq.has('notrack')) {
+        if (nq.get('notrack') === 'off') localStorage.removeItem('hm_notrack');
+        else localStorage.setItem('hm_notrack', '1');
+      }
+      optedOut = localStorage.getItem('hm_notrack') === '1';
+    } catch (e) { /* storage blocked: count the visit as usual */ }
+    if (optedOut) return;
   } catch (e) { return; }
 
   function send(body) {
