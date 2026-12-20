@@ -580,7 +580,9 @@
 /* Live npm download count on each open-source card (filled by assets/oss.js) — same look as lightcode.in. */
 .oss-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .35rem; }
 .oss-title h4 { margin: 0; }
-.oss-dl { margin-left: auto; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem .3rem .3rem; border-radius: 11px; color: #fff; white-space: nowrap;
+/* The downloads badge sits at the end of the npm / GitHub links row, on every card. */
+.oss-card .p-links { align-items: center; }
+.oss-dl { margin-inline-start: auto; display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .75rem .3rem .3rem; border-radius: 11px; color: #fff; white-space: nowrap;
   background: linear-gradient(120deg, #17BE00 0%, #2F6BFF 100%); box-shadow: 0 12px 26px -16px #17BE00; }
 .oss-dl[hidden] { display: none; }
 .oss-dl-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 8px; background: rgba(255,255,255,.2); }
