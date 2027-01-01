@@ -12,8 +12,10 @@
 <link rel="alternate" hreflang="de" href="https://hanif-2000.github.io/de/open-source/">
 <link rel="alternate" hreflang="fr" href="https://hanif-2000.github.io/fr/open-source/">
 <link rel="alternate" hreflang="pt-BR" href="https://hanif-2000.github.io/pt/open-source/">
+<link rel="alternate" hreflang="it" href="https://hanif-2000.github.io/it/open-source/">
 <link rel="alternate" hreflang="ar" href="https://hanif-2000.github.io/ar/open-source/">
 <link rel="alternate" hreflang="ja" href="https://hanif-2000.github.io/ja/open-source/">
+<link rel="alternate" hreflang="zh" href="https://hanif-2000.github.io/zh/open-source/">
 <link rel="alternate" hreflang="x-default" href="https://hanif-2000.github.io/open-source/">
 <!--/hreflang-->
 <meta property="og:type" content="website">
@@ -46,7 +48,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a href="/ja/" class="brand"><img class="brand-avatar" src="/assets/avatar.jpg" alt="" width="36" height="36">Hanif Mohammad</a>
+    <a href="/ja/" class="brand"><img class="brand-avatar" src="/assets/avatar.webp" alt="" width="36" height="36">Hanif Mohammad</a>
     <nav class="nav-links" aria-label="メイン">
       <a href="/ja/work/" class="menu-link">実績</a>
       <a href="/ja/open-source/" class="menu-link active" aria-current="page">オープンソース</a>
@@ -55,7 +57,7 @@
       <a href="/ja/#about" class="menu-link nav-extra">プロフィール</a>
       <a href="/ja/#experience" class="menu-link nav-extra">経歴</a>
       <a href="/ja/#posts" class="menu-link nav-extra">投稿</a>
-      <!--lang-switch--><details class="lang-pick"><summary aria-label="Language: 日本語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>JA</summary><div class="lang-menu"><a href="/open-source/" hreflang="en" lang="en">English</a><a href="/es/open-source/" hreflang="es" lang="es">Español</a><a href="/de/open-source/" hreflang="de" lang="de">Deutsch</a><a href="/fr/open-source/" hreflang="fr" lang="fr">Français</a><a href="/pt/open-source/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/ar/open-source/" hreflang="ar" lang="ar">العربية</a><a href="/ja/open-source/" hreflang="ja" lang="ja" aria-current="true">日本語</a></div></details><!--/lang-switch-->
+      <!--lang-switch--><details class="lang-pick"><summary aria-label="Language: 日本語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>JA</summary><div class="lang-menu"><a href="/open-source/" hreflang="en" lang="en">English</a><a href="/es/open-source/" hreflang="es" lang="es">Español</a><a href="/de/open-source/" hreflang="de" lang="de">Deutsch</a><a href="/fr/open-source/" hreflang="fr" lang="fr">Français</a><a href="/pt/open-source/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/it/open-source/" hreflang="it" lang="it">Italiano</a><a href="/ar/open-source/" hreflang="ar" lang="ar">العربية</a><a href="/ja/open-source/" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="/zh/open-source/" hreflang="zh" lang="zh">简体中文</a></div></details><!--/lang-switch-->
       <button type="button" class="theme-btn" id="themeBtn" aria-label="ダークモード切り替え"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <a href="/ja/#contact" class="nav-cta">相談する</a>
     </nav>
@@ -78,7 +80,7 @@
             <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · React Native 0.71+</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4></div>
             <p>React Native 向けの Firebase プッシュ通知を2回の呼び出しで。フォアグラウンド、バックグラウンド、終了状態、Android チャンネル、両プラットフォームの権限、タップでの画面遷移に対応。さらに、ビルドせずにネイティブ設定を確認する doctor コマンド付き。</p>
-            <p class="oss-new"><b>0.4 の新機能:</b> React フック <code>usePushNotifications()</code>、トピックと FCM トークンを消去する <code>logout()</code>、起動をまたいでトピックを保持するストレージ。</p>
+            <p class="oss-new"><b>0.5 の新機能:</b> FCM トークンに加えて、React Native Firebase の Installation ID 登録でも動作します。<code>onToken</code> は第 2 引数 <code>{ type }</code> を受け取り、どちらを受け取ったかが分かります。Installation ID モードは Android エミュレーターでのみ実行済みです。0.4.10 以降、<code>doctor --strict</code> は警告があるとエラーで終了します。</p>
             <div class="p-stack"><span>React Native</span><span>Firebase Cloud Messaging</span><span>Notifee</span><span>Android</span><span>iOS</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-firebase-notifications-kit" target="_blank" rel="noopener">npm ↗</a>
@@ -103,7 +105,7 @@
             <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
             <div class="oss-title"><h4>rn-16kb-check</h4></div>
             <p>React Native の Android ビルド（AAB、APK、AAR）が Google Play の 16 KB ページサイズ要件を満たすかチェックし、不合格のネイティブライブラリごとに原因の npm パッケージと修正方法を示す CLI。クライアントのアプリがまさにこの理由で Google Play に却下されたことをきっかけに作りました。</p>
-            <p class="oss-new"><b>0.3 の新機能:</b> 16 KB 端末でクラッシュする RELRO セグメントを持つライブラリを検出し、新規インストールでも各ライブラリの元パッケージを特定（CMake、codegen、Maven のソース）。TypeScript 型も同梱。</p>
+            <p class="oss-new"><b>0.4 の新機能:</b> リポジトリが GitHub Action としても使えるようになり、ワークフローは何もインストールせずに同じチェックをステップとして実行し、レポートをジョブサマリーに追加できます。</p>
             <div class="p-stack"><span>Node.js</span><span>ELF 解析</span><span>ZIP / AAB</span><span>CLI</span><span>macOS · Linux · Windows で CI</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-16kb-check" target="_blank" rel="noopener">npm ↗</a>
@@ -127,7 +129,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
               <div class="oss-title"><h4>eas-config-check</h4></div>
               <p>Expo / EAS の設定の不一致（projectId、slug、バンドル ID、updates の URL、eas.json のプロファイル、コミットされたネイティブプロジェクト）を、ビルドやアップデート、プッシュ通知が壊れる前に見つける CLI。</p>
-              <p class="oss-new"><b>0.3 の新機能:</b> Expo と同じく <code>app.json</code> を JSON5 として読み込み、<code>platforms</code> とプロダクトフレーバーを考慮し、多くの誤検知を解消。</p>
+              <p class="oss-new"><b>0.4 の新機能:</b> <code>--markdown</code> はレポートを Markdown の表で出力し、<code>--profile</code> は <code>eas.json</code> のプロファイルのチェックを 1 つのビルドプロファイルに絞ります。リポジトリは GitHub Action としても使えます。0.3.5 以降、iOS のバージョンはまず <code>Info.plist</code> から読み取ります。</p>
               <div class="p-stack"><span>Node.js</span><span>Expo</span><span>EAS</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/eas-config-check" target="_blank" rel="noopener">npm ↗</a>
@@ -151,7 +153,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
               <div class="oss-title"><h4>rn-privacy-manifest-check</h4></div>
               <p>Apple の Required Reason API を使っている React Native パッケージを見つけ、PrivacyInfo.xcprivacy が正しい理由コードで宣言しているかを、App Store Connect からメールが来る前に確認する CLI。</p>
-              <p class="oss-new"><b>0.3 の新機能:</b> Swift の <code>stat()</code> 系の呼び出しを検出し、スキャンできなかった Pod は黙って通さずに報告。TypeScript 型も同梱。</p>
+              <p class="oss-new"><b>0.4 の新機能:</b> <code>--write</code> は不足しているカテゴリをマニフェストに追加します（提案される理由コードは確認してください）。<code>--markdown</code> はレポートを Markdown の表で出力し、リポジトリは GitHub Action としても使えます。</p>
               <div class="p-stack"><span>Node.js</span><span>iOS</span><span>プライバシーマニフェスト</span><span>Expo</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
@@ -176,7 +178,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · React 16.8+</span></div>
               <div class="oss-title"><h4>use-timezone-overlap</h4></div>
               <p>勤務時間を訪問者のタイムゾーンで表示する React / React Native フック。今オンラインか、今日の対応時間を相手の現地時間で、そして互いの1日が何時間重なるかを表示。サマータイム、30分単位の時差、夜勤にも対応。</p>
-              <p class="oss-new"><b>0.2.0 の新機能:</b> 「…に戻ります」表示用の <code>nextWindow</code>、TypeScript 型、Next.js 向けの <code>ssr</code> オプション、サマータイムの修正。</p>
+              <p class="oss-new"><b>0.3 の新機能:</b> 「あと 45 分オンライン」のような表示に使える <code>endsInMinutes</code>、同じ時刻を自分のタイムゾーンで表した値（<code>startInHost</code>、<code>endInHost</code>）、そして <code>now</code> に <code>Date</code>、タイムスタンプ、ISO 文字列を渡せるようになりました。</p>
               <div class="p-stack"><span>React</span><span>React Native</span><span>Hook</span><span>Intl</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/use-timezone-overlap" target="_blank" rel="noopener">npm ↗</a>

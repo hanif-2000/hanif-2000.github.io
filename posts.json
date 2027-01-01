@@ -5,7 +5,7 @@
     "type": "Intro",
     "title": "Hi, I'm Hanif 👋",
     "text": "Senior React & React Native developer — I build fast, scalable mobile and web apps, from the first idea to a live App Store / Play Store release. 5+ years, 29 Upwork jobs, Top Rated Plus with 100% Job Success, clients in 12 countries.",
-    "image": "assets/posts/2026-11-19-intro.jpg",
+    "image": "assets/posts/2026-11-19-intro.webp",
     "alt": "Intro card: Hanif Mohammad, Senior React & React Native developer, with key stats and a full-length photo",
     "instagram": "https://www.instagram.com/p/Df6PHC0OuyH/"
   },
@@ -15,7 +15,7 @@
     "type": "Project spotlight",
     "title": "Red Pocket Mobile — 50K+ downloads",
     "text": "The customer app for a US mobile carrier on iOS and Android: usage dashboard, bill pay and plan changes, an in-app phone shop and SIM / eSIM activation. ~11 months and 1,916 hours on Upwork. 50K+ downloads on Google Play, ★ 4.5 on the App Store.",
-    "image": "assets/posts/2026-11-25-red-pocket.jpg",
+    "image": "assets/posts/2026-11-25-red-pocket.webp",
     "alt": "Red Pocket Mobile project card: 50K+ downloads, ratings, key features and two app screenshots",
     "instagram": "https://www.instagram.com/p/DgKzSHEOiig/"
   },
@@ -25,7 +25,7 @@
     "type": "Open source",
     "title": "3 new npm packages for React Native & Expo",
     "text": "rn-privacy-manifest-check finds missing iOS privacy manifest entries, eas-config-check catches Expo / EAS config mismatches, and use-timezone-overlap shows your working hours in a client's time zone. Free, MIT-licensed, zero dependencies.",
-    "image": "assets/posts/2026-11-26-npm-packages.jpg",
+    "image": "assets/posts/2026-11-26-npm-packages.webp",
     "alt": "Card listing three open-source npm packages — rn-privacy-manifest-check, eas-config-check and use-timezone-overlap — with their install commands",
     "instagram": "https://www.instagram.com/p/DgMPxjoOyA3/"
   },
@@ -35,7 +35,7 @@
     "type": "Open source",
     "title": "New on npm: rn-firebase-notifications-kit",
     "text": "Firebase push notifications for React Native in two calls: foreground, background and killed state, Android channels, permissions on both platforms and tap-to-navigate. Plus a doctor command that checks your native setup without building anything. Free and MIT licensed.",
-    "image": "assets/posts/2026-11-30-rn-firebase-notifications-kit.jpg",
+    "image": "assets/posts/2026-11-30-rn-firebase-notifications-kit.webp",
     "alt": "Post card: Push notifications in React Native, in 2 calls. Foreground, background, killed, tap-to-navigate. rn-firebase-notifications-kit, new on npm.",
     "instagram": "https://www.instagram.com/p/DgWhHcjGaqq/"
   },
@@ -45,7 +45,7 @@
     "type": "Open source",
     "title": "rn-firebase-notifications-kit is now a React hook",
     "text": "Version 0.4 adds usePushNotifications(): one hook in your App component for foreground, background, killed state and tap-to-navigate, set up once and cleaned up on unmount. Also new: logout(), topics kept across launches, StrictMode-safe listeners, no repeated permission prompts on Android 13+, and iOS tokens without auto-registration. 1,414 downloads in its first 4 days.",
-    "image": "assets/posts/2026-12-02-rn-firebase-notifications-kit-v04.jpg",
+    "image": "assets/posts/2026-12-02-rn-firebase-notifications-kit-v04.webp",
     "alt": "Post card: Firebase push notifications, now a React hook. Update v0.4, free, MIT. 1,414 downloads in 4 days, 561 in a single day, 0 dependencies.",
     "instagram": "https://www.instagram.com/p/Dgc-nKdIwBZ/"
   }

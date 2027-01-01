@@ -622,8 +622,10 @@
   /* Arabic and Japanese pages: script fonts (loaded on those pages by build_i18n.py) */
   :root[lang="ar"] { --sans: "Noto Sans Arabic", "Inter", -apple-system, "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
   :root[lang="ja"] { --sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+  :root[lang="zh"] { --sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
   :root[lang="ar"] *, :root[lang="ar"] *::before, :root[lang="ar"] *::after { letter-spacing: 0 !important; }   /* spacing breaks Arabic letter joining */
-  :root[lang="ja"] .hero h1, :root[lang="ja"] .sec-head h1, :root[lang="ja"] .sec-head h2 { letter-spacing: 0; line-height: 1.2; }
+  :root[lang="ja"] .hero h1, :root[lang="ja"] .sec-head h1, :root[lang="ja"] .sec-head h2,
+  :root[lang="zh"] .hero h1, :root[lang="zh"] .sec-head h1, :root[lang="zh"] .sec-head h2 { letter-spacing: 0; line-height: 1.2; }
   :root[lang="ar"] .hero h1, :root[lang="ar"] .sec-head h1, :root[lang="ar"] .sec-head h2 { line-height: 1.35; }
 
   /* Right-to-left (Arabic): mirror the pieces that use physical left/right */
