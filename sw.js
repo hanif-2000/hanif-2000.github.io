@@ -8,13 +8,13 @@
 
    VERSION is written by scripts/build_i18n.py from the site's files. A new version makes the
    browser install this worker again and drop the previous cache. */
-const VERSION = 'a1b64d4d3a66';
+const VERSION = 'b40fcae14b10';
 const CACHE = 'site-' + VERSION;
 const OFFLINE = '/offline.html';
 const CORE = [
   '/', '/work/', '/open-source/', '/reviews/', OFFLINE,
   '/assets/site.css', '/assets/oss.js', '/assets/pwa.js',
-  '/assets/avatar.jpg', '/assets/hanif.jpg', '/assets/favicon.png', '/assets/icon-192.png',
+  '/assets/avatar.webp', '/assets/hanif.webp', '/assets/favicon.png', '/assets/icon-192.png',
   '/manifest.webmanifest',
 ];
 
