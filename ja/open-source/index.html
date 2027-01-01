@@ -78,7 +78,7 @@
             <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · React Native 0.71+</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4></div>
             <p>React Native 向けの Firebase プッシュ通知を2回の呼び出しで。フォアグラウンド、バックグラウンド、終了状態、Android チャンネル、両プラットフォームの権限、タップでの画面遷移に対応。さらに、ビルドせずにネイティブ設定を確認する doctor コマンド付き。</p>
-            <p class="oss-new"><b>0.4 の新機能:</b> React フック <code>usePushNotifications()</code>、トピックと FCM トークンを消去する <code>logout()</code>、起動をまたいでトピックを保持するストレージ。</p>
+            <p class="oss-new"><b>0.5 の新機能:</b> FCM トークンに加えて、React Native Firebase の Installation ID 登録でも動作します。<code>onToken</code> は第 2 引数 <code>{ type }</code> を受け取り、どちらを受け取ったかが分かります。Installation ID モードは Android エミュレーターでのみ実行済みです。0.4.10 以降、<code>doctor --strict</code> は警告があるとエラーで終了します。</p>
             <div class="p-stack"><span>React Native</span><span>Firebase Cloud Messaging</span><span>Notifee</span><span>Android</span><span>iOS</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-firebase-notifications-kit" target="_blank" rel="noopener">npm ↗</a>
@@ -103,7 +103,7 @@
             <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
             <div class="oss-title"><h4>rn-16kb-check</h4></div>
             <p>React Native の Android ビルド（AAB、APK、AAR）が Google Play の 16 KB ページサイズ要件を満たすかチェックし、不合格のネイティブライブラリごとに原因の npm パッケージと修正方法を示す CLI。クライアントのアプリがまさにこの理由で Google Play に却下されたことをきっかけに作りました。</p>
-            <p class="oss-new"><b>0.3 の新機能:</b> 16 KB 端末でクラッシュする RELRO セグメントを持つライブラリを検出し、新規インストールでも各ライブラリの元パッケージを特定（CMake、codegen、Maven のソース）。TypeScript 型も同梱。</p>
+            <p class="oss-new"><b>0.4 の新機能:</b> リポジトリが GitHub Action としても使えるようになり、ワークフローは何もインストールせずに同じチェックをステップとして実行し、レポートをジョブサマリーに追加できます。</p>
             <div class="p-stack"><span>Node.js</span><span>ELF 解析</span><span>ZIP / AAB</span><span>CLI</span><span>macOS · Linux · Windows で CI</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-16kb-check" target="_blank" rel="noopener">npm ↗</a>
@@ -127,7 +127,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
               <div class="oss-title"><h4>eas-config-check</h4></div>
               <p>Expo / EAS の設定の不一致（projectId、slug、バンドル ID、updates の URL、eas.json のプロファイル、コミットされたネイティブプロジェクト）を、ビルドやアップデート、プッシュ通知が壊れる前に見つける CLI。</p>
-              <p class="oss-new"><b>0.3 の新機能:</b> Expo と同じく <code>app.json</code> を JSON5 として読み込み、<code>platforms</code> とプロダクトフレーバーを考慮し、多くの誤検知を解消。</p>
+              <p class="oss-new"><b>0.4 の新機能:</b> <code>--markdown</code> はレポートを Markdown の表で出力し、<code>--profile</code> は <code>eas.json</code> のプロファイルのチェックを 1 つのビルドプロファイルに絞ります。リポジトリは GitHub Action としても使えます。0.3.5 以降、iOS のバージョンはまず <code>Info.plist</code> から読み取ります。</p>
               <div class="p-stack"><span>Node.js</span><span>Expo</span><span>EAS</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/eas-config-check" target="_blank" rel="noopener">npm ↗</a>
@@ -151,7 +151,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · Node 18+</span></div>
               <div class="oss-title"><h4>rn-privacy-manifest-check</h4></div>
               <p>Apple の Required Reason API を使っている React Native パッケージを見つけ、PrivacyInfo.xcprivacy が正しい理由コードで宣言しているかを、App Store Connect からメールが来る前に確認する CLI。</p>
-              <p class="oss-new"><b>0.3 の新機能:</b> Swift の <code>stat()</code> 系の呼び出しを検出し、スキャンできなかった Pod は黙って通さずに報告。TypeScript 型も同梱。</p>
+              <p class="oss-new"><b>0.4 の新機能:</b> <code>--write</code> は不足しているカテゴリをマニフェストに追加します（提案される理由コードは確認してください）。<code>--markdown</code> はレポートを Markdown の表で出力し、リポジトリは GitHub Action としても使えます。</p>
               <div class="p-stack"><span>Node.js</span><span>iOS</span><span>プライバシーマニフェスト</span><span>Expo</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
@@ -176,7 +176,7 @@
               <div class="oss-head"><span class="oss-badge">npm パッケージ</span><span class="oss-meta">MIT · 依存関係ゼロ · React 16.8+</span></div>
               <div class="oss-title"><h4>use-timezone-overlap</h4></div>
               <p>勤務時間を訪問者のタイムゾーンで表示する React / React Native フック。今オンラインか、今日の対応時間を相手の現地時間で、そして互いの1日が何時間重なるかを表示。サマータイム、30分単位の時差、夜勤にも対応。</p>
-              <p class="oss-new"><b>0.2.0 の新機能:</b> 「…に戻ります」表示用の <code>nextWindow</code>、TypeScript 型、Next.js 向けの <code>ssr</code> オプション、サマータイムの修正。</p>
+              <p class="oss-new"><b>0.3 の新機能:</b> 「あと 45 分オンライン」のような表示に使える <code>endsInMinutes</code>、同じ時刻を自分のタイムゾーンで表した値（<code>startInHost</code>、<code>endInHost</code>）、そして <code>now</code> に <code>Date</code>、タイムスタンプ、ISO 文字列を渡せるようになりました。</p>
               <div class="p-stack"><span>React</span><span>React Native</span><span>Hook</span><span>Intl</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/use-timezone-overlap" target="_blank" rel="noopener">npm ↗</a>

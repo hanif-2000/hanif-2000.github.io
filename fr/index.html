@@ -327,7 +327,7 @@
             <div class="oss-head"><span class="oss-badge">paquet npm</span><span class="oss-meta">MIT · zéro dépendance · React Native 0.71+</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4></div>
             <p>Les notifications push Firebase pour React Native en deux appels : premier plan, arrière-plan et app fermée, canaux Android, autorisations sur les deux plateformes et navigation au toucher, plus une commande doctor qui vérifie votre configuration native sans rien compiler.</p>
-            <p class="oss-new"><b>Nouveau dans la 0.4 :</b> un hook React <code>usePushNotifications()</code>, <code>logout()</code> qui efface les topics et le jeton FCM, et un stockage qui conserve les topics d’un lancement à l’autre.</p>
+            <p class="oss-new"><b>Nouveau dans la 0.5 :</b> fonctionne avec l'enregistrement par Installation ID de React Native Firebase aussi bien qu'avec les tokens FCM, et <code>onToken</code> reçoit un second argument, <code>{ type }</code>, qui indique lequel des deux il a reçu. Le mode Installation ID n'a été exécuté que sur un émulateur Android. Depuis la 0.4.10, <code>doctor --strict</code> se termine en erreur en cas d'avertissements.</p>
             <div class="p-stack"><span>React Native</span><span>Firebase Cloud Messaging</span><span>Notifee</span><span>Android</span><span>iOS</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-firebase-notifications-kit" target="_blank" rel="noopener">npm ↗</a>
@@ -352,7 +352,7 @@
             <div class="oss-head"><span class="oss-badge">paquet npm</span><span class="oss-meta">MIT · zéro dépendance · Node 18+</span></div>
             <div class="oss-title"><h4>rn-16kb-check</h4></div>
             <p>Une CLI qui vérifie les builds Android React Native (AAB, APK, AAR) au regard de l’exigence de pages de 16 Ko de Google Play, et indique le paquet npm derrière chaque bibliothèque native en échec, avec la façon de corriger. Créée après qu’une app cliente a été refusée par Google Play exactement pour cette raison.</p>
-            <p class="oss-new"><b>Nouveau dans la 0.3 :</b> détecte les bibliothèques dont le segment RELRO planterait sur les appareils à pages de 16 Ko, indique le paquet derrière chaque bibliothèque même sur une installation neuve (sources CMake, codegen et Maven) et fournit des types TypeScript.</p>
+            <p class="oss-new"><b>Nouveau dans la 0.4 :</b> le dépôt est aussi une GitHub Action : un workflow peut lancer la même vérification comme une étape, sans rien installer, et ajouter le rapport au résumé du job.</p>
             <div class="p-stack"><span>Node.js</span><span>Analyse ELF</span><span>ZIP / AAB</span><span>CLI</span><span>CI sur macOS · Linux · Windows</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-16kb-check" target="_blank" rel="noopener">npm ↗</a>
@@ -376,7 +376,7 @@
               <div class="oss-head"><span class="oss-badge">paquet npm</span><span class="oss-meta">MIT · zéro dépendance · Node 18+</span></div>
               <div class="oss-title"><h4>eas-config-check</h4></div>
               <p>Une CLI qui repère les incohérences de configuration Expo / EAS (projectId, slug, bundle IDs, URL des updates, profils eas.json et projets natifs versionnés) avant qu’elles ne cassent un build, une mise à jour ou les notifications push.</p>
-              <p class="oss-new"><b>Nouveau dans la 0.3 :</b> lit <code>app.json</code> en JSON5 comme Expo, respecte <code>platforms</code> et les product flavors, et supprime une longue liste de fausses alertes.</p>
+              <p class="oss-new"><b>Nouveau dans la 0.4 :</b> <code>--markdown</code> affiche le rapport sous forme de tableau Markdown, <code>--profile</code> limite les vérifications des profils d'<code>eas.json</code> à un seul profil de build, et le dépôt est aussi une GitHub Action. Depuis la 0.3.5, la version iOS est lue d'abord dans <code>Info.plist</code>.</p>
               <div class="p-stack"><span>Node.js</span><span>Expo</span><span>EAS</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/eas-config-check" target="_blank" rel="noopener">npm ↗</a>
@@ -400,7 +400,7 @@
               <div class="oss-head"><span class="oss-badge">paquet npm</span><span class="oss-meta">MIT · zéro dépendance · Node 18+</span></div>
               <div class="oss-title"><h4>rn-privacy-manifest-check</h4></div>
               <p>Une CLI qui trouve quels paquets React Native utilisent les « required reason APIs » d’Apple et vérifie que votre PrivacyInfo.xcprivacy les déclare avec les bons codes de justification, avant qu’App Store Connect ne vous écrive à ce sujet.</p>
-              <p class="oss-new"><b>Nouveau dans la 0.3 :</b> détecte les appels de la famille <code>stat()</code> en Swift, signale les pods qu’elle n’a pas pu analyser au lieu de les valider en silence, et fournit des types TypeScript.</p>
+              <p class="oss-new"><b>Nouveau dans la 0.4 :</b> <code>--write</code> ajoute les catégories manquantes à votre manifeste (vérifiez les codes de raison qu'il propose), <code>--markdown</code> affiche le rapport sous forme de tableau Markdown, et le dépôt est aussi une GitHub Action.</p>
               <div class="p-stack"><span>Node.js</span><span>iOS</span><span>Manifeste de confidentialité</span><span>Expo</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
@@ -425,7 +425,7 @@
               <div class="oss-head"><span class="oss-badge">paquet npm</span><span class="oss-meta">MIT · zéro dépendance · React 16.8+</span></div>
               <div class="oss-title"><h4>use-timezone-overlap</h4></div>
               <p>Un hook React / React Native qui affiche vos horaires de travail dans le fuseau horaire du visiteur : si vous êtes en ligne, le créneau du jour dans son heure locale et le nombre d’heures communes à vos journées. Gère l’heure d’été, les décalages d’une demi-heure et le travail de nuit.</p>
-              <p class="oss-new"><b>Nouveau dans la 0.2.0 :</b> <code>nextWindow</code> pour des textes du type « de retour à … », des types TypeScript, une option <code>ssr</code> pour Next.js et des correctifs pour l’heure d’été.</p>
+              <p class="oss-new"><b>Nouveau dans la 0.3 :</b> <code>endsInMinutes</code> pour un texte du type "en ligne encore 45 min", les mêmes horaires dans votre propre fuseau horaire (<code>startInHost</code>, <code>endInHost</code>), et <code>now</code> sous forme de <code>Date</code>, de timestamp ou de chaîne ISO.</p>
               <div class="p-stack"><span>React</span><span>React Native</span><span>Hook</span><span>Intl</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/use-timezone-overlap" target="_blank" rel="noopener">npm ↗</a>

@@ -327,7 +327,7 @@
             <div class="oss-head"><span class="oss-badge">حزمة npm</span><span class="oss-meta">MIT · بلا اعتماديات · React Native 0.71+‎</span></div>
             <div class="oss-title"><h4>rn-firebase-notifications-kit</h4></div>
             <p>إشعارات Firebase الفورية لتطبيقات React Native باستدعاءين فقط: في المقدمة والخلفية وعند إغلاق التطبيق، وقنوات Android، والأذونات على المنصتين، والتنقل عند النقر، بالإضافة إلى أمر doctor يفحص إعداداتك الأصلية دون بناء أي شيء.</p>
-            <p class="oss-new"><b>الجديد في 0.4:</b> خطّاف React باسم <code>usePushNotifications()</code>، و<code>logout()</code> الذي يمسح المواضيع ورمز FCM، وتخزين يحتفظ بالمواضيع بين مرات التشغيل.</p>
+            <p class="oss-new"><b>الجديد في 0.5:</b> تعمل مع التسجيل عبر Installation ID في React Native Firebase كما تعمل مع رموز FCM، ويستقبل <code>onToken</code> وسيطًا ثانيًا، <code>{ type }</code>، يبيّن أيّهما وصل. وضع Installation ID جرى تشغيله على محاكي Android فقط. منذ 0.4.10 ينتهي <code>doctor --strict</code> بخطأ عند وجود تحذيرات.</p>
             <div class="p-stack"><span>React Native</span><span>Firebase Cloud Messaging</span><span>Notifee</span><span>Android</span><span>iOS</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-firebase-notifications-kit" target="_blank" rel="noopener">npm ↗</a>
@@ -352,7 +352,7 @@
             <div class="oss-head"><span class="oss-badge">حزمة npm</span><span class="oss-meta">MIT · بلا اعتماديات · Node 18+‎</span></div>
             <div class="oss-title"><h4>rn-16kb-check</h4></div>
             <p>أداة سطر أوامر (CLI) تفحص إصدارات Android لتطبيقات React Native ‏(AAB و APK و AAR) وفق متطلب حجم الصفحة 16 KB في Google Play، وتحدّد حزمة npm وراء كل مكتبة أصلية فاشلة مع طريقة الإصلاح. بُنيت بعد أن رفض Google Play تطبيق أحد العملاء لهذا السبب تحديدًا.</p>
-            <p class="oss-new"><b>الجديد في 0.3:</b> تكتشف المكتبات التي سيتعطّل مقطع RELRO فيها على أجهزة 16 KB، وتحدّد الحزمة وراء كل مكتبة حتى في التثبيت الجديد (مصادر CMake و codegen و Maven)، وتتضمّن أنواع TypeScript.</p>
+            <p class="oss-new"><b>الجديد في 0.4:</b> المستودع أصبح أيضًا GitHub Action، فيمكن لأي workflow تشغيل الفحص نفسه كخطوة دون تثبيت أي شيء، وإضافة التقرير إلى ملخّص المهمة.</p>
             <div class="p-stack"><span>Node.js</span><span>تحليل ELF</span><span>ZIP / AAB</span><span>CLI</span><span>تكامل مستمر على macOS · Linux · Windows</span></div>
             <div class="p-links">
               <a href="https://www.npmjs.com/package/rn-16kb-check" target="_blank" rel="noopener">npm ↗</a>
@@ -376,7 +376,7 @@
               <div class="oss-head"><span class="oss-badge">حزمة npm</span><span class="oss-meta">MIT · بلا اعتماديات · Node 18+‎</span></div>
               <div class="oss-title"><h4>eas-config-check</h4></div>
               <p>أداة سطر أوامر (CLI) تكتشف تعارضات إعدادات Expo / EAS ‏(projectId و slug ومعرّفات الحزم ورابط التحديثات وملفات eas.json والمشاريع الأصلية المضافة إلى المستودع) قبل أن تُفسد عملية بناء أو تحديثًا أو الإشعارات الفورية.</p>
-              <p class="oss-new"><b>الجديد في 0.3:</b> تقرأ <code>app.json</code> بصيغة JSON5 كما يفعل Expo، وتراعي <code>platforms</code> ونكهات المنتج، وتتخلّص من قائمة طويلة من الإنذارات الكاذبة.</p>
+              <p class="oss-new"><b>الجديد في 0.4:</b> <code>--markdown</code> يطبع التقرير كجدول Markdown، و<code>--profile</code> يقصر فحوص ملفات التعريف في <code>eas.json</code> على ملف تعريف بناء واحد، والمستودع أصبح أيضًا GitHub Action. منذ 0.3.5 يُقرأ إصدار iOS من <code>Info.plist</code> أولًا.</p>
               <div class="p-stack"><span>Node.js</span><span>Expo</span><span>EAS</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/eas-config-check" target="_blank" rel="noopener">npm ↗</a>
@@ -400,7 +400,7 @@
               <div class="oss-head"><span class="oss-badge">حزمة npm</span><span class="oss-meta">MIT · بلا اعتماديات · Node 18+‎</span></div>
               <div class="oss-title"><h4>rn-privacy-manifest-check</h4></div>
               <p>أداة سطر أوامر (CLI) تكتشف حزم React Native التي تستخدم واجهات Apple المطلوب تبريرها (Required Reason APIs)، وتتحقق من أن ملف PrivacyInfo.xcprivacy يعلن عنها برموز التبرير الصحيحة، قبل أن يراسلك App Store Connect بشأنها.</p>
-              <p class="oss-new"><b>الجديد في 0.3:</b> تكتشف استدعاءات عائلة <code>stat()</code> في Swift، وتبلّغ عن الحزم التي تعذّر فحصها بدل تمريرها بصمت، وتتضمّن أنواع TypeScript.</p>
+              <p class="oss-new"><b>الجديد في 0.4:</b> <code>--write</code> يضيف الفئات الناقصة إلى ملف البيان لديك (راجع رموز الأسباب التي يقترحها)، و<code>--markdown</code> يطبع التقرير كجدول Markdown، والمستودع أصبح أيضًا GitHub Action.</p>
               <div class="p-stack"><span>Node.js</span><span>iOS</span><span>بيان الخصوصية</span><span>Expo</span><span>CLI</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/rn-privacy-manifest-check" target="_blank" rel="noopener">npm ↗</a>
@@ -425,7 +425,7 @@
               <div class="oss-head"><span class="oss-badge">حزمة npm</span><span class="oss-meta">MIT · بلا اعتماديات · React 16.8+‎</span></div>
               <div class="oss-title"><h4>use-timezone-overlap</h4></div>
               <p>خطّاف React / React Native يعرض ساعات عملك بتوقيت الزائر: هل أنت متصل الآن، ونافذة اليوم بتوقيته المحلي، وكم ساعة تتداخل فيها أيامكما. يتعامل مع التوقيت الصيفي وفروق نصف الساعة ونوبات الليل.</p>
-              <p class="oss-new"><b>الجديد في 0.2.0:</b> <code>nextWindow</code> لنصوص مثل «أعود عند …»، وأنواع TypeScript، وخيار <code>ssr</code> لـ Next.js، وإصلاحات للتوقيت الصيفي.</p>
+              <p class="oss-new"><b>الجديد في 0.3:</b> <code>endsInMinutes</code> لنص مثل "متصل لمدة 45 دقيقة أخرى"، والأوقات نفسها بمنطقتك الزمنية (<code>startInHost</code> و<code>endInHost</code>)، و<code>now</code> بصيغة <code>Date</code> أو طابع زمني أو سلسلة ISO.</p>
               <div class="p-stack"><span>React</span><span>React Native</span><span>Hook</span><span>Intl</span></div>
               <div class="p-links">
                 <a href="https://www.npmjs.com/package/use-timezone-overlap" target="_blank" rel="noopener">npm ↗</a>
