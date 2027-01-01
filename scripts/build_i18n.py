@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build the translated copies of the site (/es/, /de/, /fr/) from the English pages.
+"""Build the translated copies of the site (/es/, /de/, /fr/, ...: see LANGS) from the English pages.
 
 English is the source. Edit index.html (and re-run build_pages.py) as usual, then:
 
-    python3 scripts/build_i18n.py            # writes es/ de/ fr/, language switcher, hreflang, sitemap
+    python3 scripts/build_i18n.py            # writes one folder per language, language switcher, hreflang, sitemap
     python3 scripts/build_i18n.py --check    # also exits 1 if any text has no translation
 
 Translations live in i18n/<lang>.json as {"English text": "translation"}. A text that is
@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://hanif-2000.github.io'
-LANGS = {'es': 'Español', 'de': 'Deutsch', 'fr': 'Français', 'pt': 'Português (Brasil)', 'ar': 'العربية', 'ja': '日本語'}
+LANGS = {'es': 'Español', 'de': 'Deutsch', 'fr': 'Français', 'pt': 'Português (Brasil)', 'it': 'Italiano', 'ar': 'العربية', 'ja': '日本語', 'zh': '简体中文'}
 LOCALE = {'pt': 'pt-BR'}   # URL folder -> lang / hreflang value
 
 
@@ -31,8 +31,9 @@ def loc(l):
 
 
 RTL = {'ar'}
-# Inter has no Arabic or Japanese glyphs: load a matching Google font for those pages only
-FONTS = {'ar': 'Noto+Sans+Arabic:wght@400;500;600;700;800', 'ja': 'Noto+Sans+JP:wght@400;500;700;800'}
+# Inter has no Arabic, Japanese or Chinese glyphs: load a matching Google font for those pages only
+FONTS = {'ar': 'Noto+Sans+Arabic:wght@400;500;600;700;800', 'ja': 'Noto+Sans+JP:wght@400;500;700;800',
+         'zh': 'Noto+Sans+SC:wght@400;500;700;800'}
 PAGES = ['', 'work/', 'open-source/', 'reviews/', 'privacy/']   # URL paths, '' = home
 
 INLINE = {'a', 'b', 'i', 'em', 'strong', 'code', 'span', 'br', 'small', 'sub', 'sup', 'time', 'abbr', 'kbd', 'wbr'}
